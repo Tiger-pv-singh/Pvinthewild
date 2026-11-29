@@ -97,7 +97,6 @@
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("pv_theme", theme);
     $("themeIcon").textContent = theme === "dark" ? "\u2600" : "\u263E";
-    $("themeLabel").textContent = theme === "dark" ? "Light" : "Dark";
   }
   applyTheme(localStorage.getItem("pv_theme") || "dark");
   $("themeToggleBtn").addEventListener("click", () => {
@@ -225,7 +224,8 @@
     const heroImg = $("heroImg");
     heroImg.src = encodeURI(item.src);
     heroImg.alt = item.title;
-    $("heroCaption").textContent = item.title;
+    const ex = EXIF[String(item.id)];
+    $("heroCaption").textContent = ex && ex.cam ? `${item.title} \u00b7 ${ex.cam}${ex.fl ? " \u00b7 " + ex.fl : ""}` : item.title;
     $("heroDots").innerHTML = heroCandidates
       .map((_, i) => `<button class="hero-dot ${i === heroIdx ? "is-active" : ""}" data-hero="${i}" aria-label="Show featured frame ${i + 1}"></button>`)
       .join("");
@@ -882,8 +882,13 @@
   });
 
   $("exploreBtn").addEventListener("click", () => $("galleryAnchor").scrollIntoView({ behavior: "smooth" }));
-  $("heroGamesBtn").addEventListener("click", () => switchView("games"));
   $("heroAboutBtn").addEventListener("click", () => switchView("about"));
+  document.querySelectorAll("[data-layout]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-layout]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      photoGrid.classList.toggle("is-uniform", btn.dataset.layout === "grid");
+    });
+  });
   $("heroPrev").addEventListener("click", () => { heroIdx = (heroIdx - 1 + heroCandidates.length) % heroCandidates.length; renderHero(); });
   $("heroNext").addEventListener("click", () => { heroIdx = (heroIdx + 1) % heroCandidates.length; renderHero(); });
   $("ambientBtn").addEventListener("click", toggleAmbientAudio);
