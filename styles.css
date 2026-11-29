@@ -49,15 +49,18 @@ html {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--body-bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   transition: background 0.35s ease, color 0.3s ease;
+  overflow-x: clip;
 }
 
 img { display: block; max-width: 100%; }
@@ -101,7 +104,7 @@ a { color: inherit; text-decoration: none; }
 .brand-logo { display: grid; place-items: center; transition: transform 0.35s ease; }
 .brand:hover .brand-logo { transform: rotate(-6deg) scale(1.06); }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-title { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.14em; }
+.brand-title { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.14em; white-space: nowrap; }
 .brand-sub { font-size: 0.75rem; color: var(--accent); margin-top: 2px; }
 
 .main-nav {
@@ -243,7 +246,7 @@ a { color: inherit; text-decoration: none; }
 .hero-arrow:hover { background: #8ae09c; color: #06100a; border-color: #8ae09c; }
 
 /* Gallery Section */
-.gallery-section { max-width: var(--max-w); margin: 0 auto; padding: 52px 28px 80px; }
+.gallery-section { max-width: var(--max-w); margin: 0 auto; padding: 52px 28px 80px; scroll-margin-top: 84px; }
 .gallery-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .section-kicker { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 8px; }
 .section-title { font-family: var(--font-serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; margin: 0 0 8px; }
@@ -493,7 +496,7 @@ a { color: inherit; text-decoration: none; }
 .puzzle-wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px; }
 .puzzle-board {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-  width: min(440px, 88vw); aspect-ratio: 1; padding: 6px;
+  width: min(440px, 100%); aspect-ratio: 1; padding: 6px;
   background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 16px;
 }
 .puz-tile {
@@ -656,17 +659,89 @@ a { color: inherit; text-decoration: none; }
 .toast {
   position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
   z-index: 1200; padding: 10px 20px; border-radius: 999px;
+  max-width: calc(100vw - 32px); text-align: center;
   background: var(--text); color: var(--bg); font-weight: 600; font-size: 0.86rem;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
+@media (hover: none) {
+  .card-overlay {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(7, 17, 11, 0.84) 0%, transparent 48%);
+  }
+  .card-heart { width: 42px; height: 42px; }
+  .photo-card:hover { transform: none; box-shadow: none; }
+  .photo-card:hover img { transform: none; }
+}
+
 @media (max-width: 960px) {
-  .about-grid, .quiz-layout, .species-layout, .species-hero-card { grid-template-columns: 1fr; }
-  .header-inner { padding: 10px 14px; flex-wrap: wrap; }
-  .main-nav { order: 3; width: 100%; overflow-x: auto; justify-content: flex-start; }
-  .nav-link { white-space: nowrap; }
-  .brand-sub, .icon-pill span:last-child, .insta-nav-btn span { display: none; }
-  .lightbox-stage { padding: 0 16px; }
-  .lb-nav { width: 38px; height: 38px; }
-  .bar-row { grid-template-columns: 140px 1fr 34px; }
+  .about-grid, .quiz-layout, .species-layout, .species-hero-card { grid-template-columns: 1fr; gap: 24px; }
+  .species-hover-card { display: none; }
+  .header-inner { padding: 10px 14px; flex-wrap: wrap; gap: 10px; }
+  .main-nav { order: 3; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; justify-content: flex-start; scrollbar-width: none; }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .nav-link { white-space: nowrap; min-height: 38px; }
+  .brand-sub, .pill-label, .insta-nav-btn span { display: none; }
+  .lightbox-stage { padding: 0 12px; }
+  .lightbox-stage img { max-height: 56dvh; }
+  .lb-nav { width: 44px; height: 44px; }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
+  .bar-row { grid-template-columns: 120px 1fr 34px; }
+}
+
+@media (max-width: 640px) {
+  .hero { min-height: 62vh; min-height: 62dvh; }
+  .hero-content { padding: 36px 16px 24px; }
+  .hero-cta-row { margin-bottom: 24px; }
+  .hero-stats { flex-wrap: wrap; gap: 12px; }
+  .stat-sep { display: none; }
+  .hero-controls { flex-wrap: wrap; width: 100%; justify-content: space-between; }
+  .hero-arrow { width: 42px; height: 42px; }
+  .hero-dot { padding: 6px; background-clip: content-box; width: 20px; height: 20px; }
+  .hero-dot.is-active { width: 32px; }
+
+  .gallery-section, .page-hero-compact, .series-container, .games-stage,
+  .species-stage, .species-detail-stage, .about-hero, .about-galleries-preview, .about-insta-end {
+    padding-left: 14px; padding-right: 14px;
+  }
+  .page-hero-compact { padding-top: 28px; }
+  .gallery-section { padding-top: 28px; }
+
+  .category-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; scrollbar-width: none; }
+  .category-bar::-webkit-scrollbar { display: none; }
+  .cat-pill { flex-shrink: 0; min-height: 40px; }
+
+  .toolbar { padding: 12px; gap: 10px; }
+  .search-box input, .sort-select { font-size: 16px; min-height: 42px; }
+  .seg-btn, .tool-btn { min-height: 40px; }
+
+  .masonry-grid { columns: 2; column-gap: 10px; }
+  .photo-card { margin-bottom: 10px; border-radius: 10px; }
+  .card-title { font-size: 0.8rem; }
+  .card-cat { font-size: 0.62rem; }
+
+  .game-panel, .series-block, .species-hero-card, .map-inspector { padding: 14px; }
+  .memory-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mem-diff-group { margin-left: 0; }
+  .quiz-prompt { font-size: 1.45rem; }
+
+  .lightbox-topbar { flex-wrap: wrap; padding: 12px 14px; gap: 8px; }
+  .lb-actions { flex-wrap: wrap; gap: 6px; }
+  .lb-icon-btn { padding: 7px 10px; font-size: 0.76rem; min-height: 38px; }
+  .lightbox-footer { padding: 10px 14px 14px; gap: 10px; }
+  .lb-filmstrip { max-width: 100%; }
+
+  .wall-modal { overflow-y: auto; }
+  .wall-topbar { padding: 10px 14px; }
+  .wall-room { padding: 14px; }
+  .print-frame { max-width: 100%; padding: 12px; }
+  .print-matte { padding: 14px 14px 10px; }
+  .print-matte img { max-height: 52dvh; }
+
+  .insta-end-card { padding: 32px 16px; }
+  .insta-cta-button { padding: 14px 20px; font-size: 0.92rem; }
+  .footer-inner { padding: 20px 14px; }
+  .footer-link { padding: 8px 4px; min-height: 40px; }
+  .back-to-top { bottom: 16px; right: 16px; }
 }

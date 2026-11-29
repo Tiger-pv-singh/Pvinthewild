@@ -33,23 +33,23 @@
       </nav>
 
       <div class="header-actions">
-        <button class="icon-pill" id="badgesBtn" title="View Explorer Badges">
+        <button class="icon-pill" id="badgesBtn" title="View Explorer Badges" aria-label="Explorer Badges">
           <span>&#127942;</span>
           <span id="badgesCount">0/6</span>
         </button>
         <button class="icon-pill" id="themeToggleBtn" title="Switch Light / Dark Theme" aria-label="Toggle theme">
           <span id="themeIcon">&#9728;</span>
-          <span id="themeLabel">Light</span>
+          <span class="pill-label" id="themeLabel">Light</span>
         </button>
-        <button class="icon-pill" id="ambientBtn" title="Toggle Ambient Field Audio">
+        <button class="icon-pill" id="ambientBtn" title="Toggle Ambient Field Audio" aria-label="Toggle ambient sound">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          <span id="ambientLabel">Sound</span>
+          <span class="pill-label" id="ambientLabel">Sound</span>
         </button>
-        <button class="icon-pill" id="surpriseBtn" title="Open a random wildlife frame">
+        <button class="icon-pill" id="surpriseBtn" title="Open a random wildlife frame" aria-label="Random wildlife photo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
-          <span>Surprise</span>
+          <span class="pill-label">Surprise</span>
         </button>
-        <button class="saved-pill" id="headerSavedBtn" title="View Saved Frames">
+        <button class="saved-pill" id="headerSavedBtn" title="View Saved Frames" aria-label="View saved frames">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           <span id="savedCount">0</span>
         </button>
@@ -173,7 +173,7 @@
     <section class="page-hero-compact" id="speciesListHeader">
       <span class="section-kicker">WILDLIFE INDEX</span>
       <h1 class="section-title">Species Field Guide</h1>
-      <p class="section-desc">Hover over any species to preview one of my photographs and field facts—click any species to open its dedicated profile page and full gallery.</p>
+      <p class="section-desc">Tap any species to open its dedicated profile page and full gallery—on desktop, hover to preview.</p>
       <div class="species-search-row">
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>

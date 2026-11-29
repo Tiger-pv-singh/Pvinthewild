@@ -370,7 +370,6 @@
   function showSpeciesHover(spId) {
     const sp = SPECIES_CATALOG.find((s) => s.id === spId);
     if (!sp) return;
-    unlockBadge("scholar");
     const pics = getSpeciesPhotos(sp);
     document.querySelectorAll(".species-item").forEach((el) => el.classList.toggle("is-hovered", el.dataset.speciesId === spId));
     if (pics.length) {
@@ -715,11 +714,11 @@
   }
 
   // View switching & Lightbox
-  function switchView(viewName) {
+  function switchView(viewName, skipScroll = false) {
     state.view = viewName;
     document.querySelectorAll(".view").forEach((v) => v.classList.toggle("is-active", v.id === `view-${viewName}`));
     document.querySelectorAll(".nav-link").forEach((b) => b.classList.toggle("is-active", b.dataset.view === viewName));
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
     observeReveals();
   }
 
@@ -816,15 +815,17 @@
     if (catBtn) { state.category = catBtn.dataset.cat; state.visibleCount = BATCH_SIZE; renderCategoryBar(); renderGrid(); return; }
     const heartBtn = e.target.closest("[data-heart]");
     if (heartBtn) { e.stopPropagation(); toggleSave(Number(heartBtn.dataset.heart)); renderGrid(); return; }
+    const spPhoto = e.target.closest("[data-species-photo]");
+    if (spPhoto) { openLightboxById(Number(spPhoto.dataset.speciesPhoto), PHOTOS); return; }
     const card = e.target.closest(".photo-card");
-    if (card) { openLightboxById(Number(card.dataset.id)); return; }
+    if (card && card.dataset.id) { openLightboxById(Number(card.dataset.id)); return; }
     const openIdEl = e.target.closest("[data-open-id]");
     if (openIdEl) { openLightboxById(Number(openIdEl.dataset.openId), PHOTOS); return; }
     const jumpBtn = e.target.closest("[data-jump]");
     if (jumpBtn) {
       state.category = jumpBtn.dataset.jump; state.visibleCount = BATCH_SIZE;
-      switchView("galleries"); renderCategoryBar(); renderGrid();
-      setTimeout(() => $("galleryAnchor").scrollIntoView({ behavior: "smooth" }), 80);
+      switchView("galleries", true); renderCategoryBar(); renderGrid();
+      $("galleryAnchor").scrollIntoView({ behavior: "smooth" });
       return;
     }
     const heroDot = e.target.closest("[data-hero]");
@@ -856,8 +857,6 @@
     if (puzTile) { handlePuzzleClick(Number(puzTile.dataset.puzPos)); return; }
     const spItem = e.target.closest("[data-species-id]");
     if (spItem) { openSpeciesPage(spItem.dataset.speciesId); return; }
-    const spPhoto = e.target.closest("[data-species-photo]");
-    if (spPhoto) { openLightboxById(Number(spPhoto.dataset.speciesPhoto), PHOTOS); return; }
     const frameBtn = e.target.closest("[data-frame]");
     if (frameBtn) {
       document.querySelectorAll("[data-frame]").forEach((b) => b.classList.toggle("is-active", b === frameBtn));
@@ -914,7 +913,7 @@
 
   savedFilterBtn.addEventListener("click", () => { state.savedOnly = !state.savedOnly; updateSavedUI(); renderGrid(); });
   headerSavedBtn.addEventListener("click", () => {
-    switchView("galleries"); state.savedOnly = !state.savedOnly; updateSavedUI(); renderGrid();
+    switchView("galleries", true); state.savedOnly = !state.savedOnly; updateSavedUI(); renderGrid();
     $("galleryAnchor").scrollIntoView({ behavior: "smooth" });
   });
 
@@ -954,8 +953,9 @@
   $("puzPeekBtn").addEventListener("mousedown", () => { $("puzzlePeek").hidden = false; });
   $("puzPeekBtn").addEventListener("mouseup", () => { $("puzzlePeek").hidden = true; });
   $("puzPeekBtn").addEventListener("mouseleave", () => { $("puzzlePeek").hidden = true; });
-  $("puzPeekBtn").addEventListener("touchstart", () => { $("puzzlePeek").hidden = false; }, { passive: true });
+  $("puzPeekBtn").addEventListener("touchstart", (e) => { e.preventDefault(); $("puzzlePeek").hidden = false; }, { passive: false });
   $("puzPeekBtn").addEventListener("touchend", () => { $("puzzlePeek").hidden = true; });
+  $("puzPeekBtn").addEventListener("touchcancel", () => { $("puzzlePeek").hidden = true; });
 
   $("lbCloseBtn").addEventListener("click", closeLightbox);
   $("lbBackdrop").addEventListener("click", closeLightbox);
@@ -975,22 +975,41 @@
     $("wallModal").hidden = false;
     unlockBadge("collector");
   });
-  $("badgesBtn").addEventListener("click", () => { updateBadgesUI(); $("badgesModal").hidden = false; });
-  $("badgesCloseBtn").addEventListener("click", () => { $("badgesModal").hidden = true; });
-  $("badgesBackdrop").addEventListener("click", () => { $("badgesModal").hidden = true; });
+  $("badgesBtn").addEventListener("click", () => { updateBadgesUI(); $("badgesModal").hidden = false; document.body.style.overflow = "hidden"; });
+  $("badgesCloseBtn").addEventListener("click", () => { $("badgesModal").hidden = true; document.body.style.overflow = ""; });
+  $("badgesBackdrop").addEventListener("click", () => { $("badgesModal").hidden = true; document.body.style.overflow = ""; });
   $("wallCloseBtn").addEventListener("click", () => { $("wallModal").hidden = true; });
   $("lbCopyCaptionBtn").addEventListener("click", () => {
     const p = lbList[state.lbIndex];
     if (!p) return;
     const caption = `${p.title} \u2022 Captured in the wild by @pvinthewild\n#wildlife #wildlifephotography #pvinthewild #naturephotography`;
-    if (navigator.clipboard) navigator.clipboard.writeText(caption).then(() => showToast("Instagram caption copied!"));
-    else showToast("Caption ready: @pvinthewild");
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(caption)
+        .then(() => showToast("Instagram caption copied!"))
+        .catch(() => showToast("Caption ready: @pvinthewild"));
+    } else showToast("Caption ready: @pvinthewild");
   });
 
+  // Touch swipe navigation inside Lightbox
+  let lbTouchX = 0;
+  $("lightbox").addEventListener("touchstart", (e) => {
+    if (e.touches.length === 1) lbTouchX = e.touches[0].clientX;
+  }, { passive: true });
+  $("lightbox").addEventListener("touchend", (e) => {
+    if (!lbTouchX || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - lbTouchX;
+    lbTouchX = 0;
+    if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (!$("wallModal").hidden) { $("wallModal").hidden = true; return; }
+      if (!$("badgesModal").hidden) { $("badgesModal").hidden = true; document.body.style.overflow = ""; return; }
+      if (!$("lightbox").hidden) { closeLightbox(); return; }
+    }
     if ($("lightbox").hidden) return;
-    if (e.key === "Escape") closeLightbox();
-    else if (e.key === "ArrowRight") stepLightbox(1);
+    if (e.key === "ArrowRight") stepLightbox(1);
     else if (e.key === "ArrowLeft") stepLightbox(-1);
     else if (e.key === " ") { e.preventDefault(); toggleSlideshow(); }
     else if (e.key.toLowerCase() === "s") {
