@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paramveer Singh (@pvinthewild) — Wildlife Photography Portfolio</title>
+  <meta name="description" content="Wildlife & avian photography portfolio by Paramveer Singh (@pvinthewild) in Salalah, Oman. Canon EOS 100D & Sigma 150-600mm." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#galleries" class="brand" data-view="galleries">
+        <span class="brand-text">
+          <span class="brand-title">PV IN THE WILD</span>
+          <span class="brand-sub">Paramveer Singh &middot; @pvinthewild</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button class="nav-link is-active" data-view="galleries">Galleries</button>
+        <button class="nav-link" data-view="species">Species Guide</button>
+        <button class="nav-link" data-view="series">Featured Series</button>
+        <button class="nav-link" data-view="games">Wild Games</button>
+        <button class="nav-link" data-view="about">About Me</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-pill" id="themeToggleBtn" title="Switch Light / Dark Theme" aria-label="Toggle theme">
+          <span id="themeIcon">&#9728;</span>
+          <span id="themeLabel">Light</span>
+        </button>
+        <button class="icon-pill" id="ambientBtn" title="Toggle Ambient Field Audio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span id="ambientLabel">Sound</span>
+        </button>
+        <button class="icon-pill" id="surpriseBtn" title="Open a random wildlife frame">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <span>Surprise</span>
+        </button>
+        <button class="saved-pill" id="headerSavedBtn" title="View Saved Frames">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span id="savedCount">0</span>
+        </button>
+        <a class="insta-nav-btn" href="https://www.instagram.com/pvinthewild/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: GALLERIES -->
+  <main id="view-galleries" class="view is-active">
+    <section class="hero" id="heroSection">
+      <div class="hero-backdrop">
+        <img id="heroImg" class="ken-burns" src="" alt="Featured Wildlife Frame" />
+        <div class="hero-scrim"></div>
+        <div class="fireflies" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-eyebrow animate-rise">WILDLIFE &amp; AVIAN PHOTOGRAPHY</div>
+        <h1 class="hero-title animate-rise delay-1">Wilderness, <em>Unscripted.</em></h1>
+        <p class="hero-subtitle animate-rise delay-2">
+          Intimate portraits of raptors, kingfishers, coastal waders, Arabian red foxes, and desert reptiles — captured in natural light across Oman and India.
+        </p>
+
+        <div class="hero-cta-row animate-rise delay-3">
+          <button class="btn-primary" id="exploreBtn">Explore Galleries</button>
+          <button class="btn-ghost" id="heroGamesBtn">Play Wild Games</button>
+          <button class="btn-ghost" id="heroAboutBtn">About Me &amp; @pvinthewild</button>
+        </div>
+
+        <div class="hero-meta-bar">
+          <div class="hero-stats">
+            <div class="stat"><strong id="statTotal">348</strong><span>Curated Frames</span></div>
+            <div class="stat-sep"></div>
+            <div class="stat"><strong>9</strong><span>Themed Galleries</span></div>
+            <div class="stat-sep"></div>
+            <div class="stat"><strong>5</strong><span>Wild Mini-Games</span></div>
+          </div>
+
+          <div class="hero-controls">
+            <span class="hero-caption" id="heroCaption">Featured Frame</span>
+            <div class="hero-dots" id="heroDots"></div>
+            <button class="hero-arrow" id="heroPrev" aria-label="Previous featured frame">&#8592;</button>
+            <button class="hero-arrow" id="heroNext" aria-label="Next featured frame">&#8594;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="galleryAnchor">
+      <div class="gallery-header">
+        <div>
+          <span class="section-kicker">CURATED ARCHIVE</span>
+          <h2 class="section-title" id="activeGalleryTitle">All Wildlife &amp; Field Frames</h2>
+          <p class="section-desc" id="activeGalleryDesc">Browse the complete collection or filter by species group, expedition, or orientation.</p>
+        </div>
+        <button class="btn-ghost" id="theatreBtn" title="Launch full-screen slideshow of current gallery">
+          &#9654; Theatre Slideshow
+        </button>
+      </div>
+
+      <div class="category-bar" id="categoryBar" role="tablist" aria-label="Gallery Categories"></div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="searchInput" placeholder="Search species, behaviour, or folder (e.g. osprey, fox, flying)..." autocomplete="off" />
+          <button class="clear-search" id="clearSearchBtn" aria-label="Clear search" hidden>&times;</button>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="segmented" role="group" aria-label="Orientation filter">
+            <button class="seg-btn is-active" data-orient="all">All</button>
+            <button class="seg-btn" data-orient="landscape">Landscape</button>
+            <button class="seg-btn" data-orient="portrait">Portrait</button>
+          </div>
+
+          <button class="tool-btn" id="savedFilterBtn" title="Show only saved favorites">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>Saved</span>
+          </button>
+
+          <button class="tool-btn" id="shuffleBtn" title="Shuffle order">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            <span>Shuffle</span>
+          </button>
+
+          <select id="sortSelect" class="sort-select" aria-label="Sort photos">
+            <option value="curated">Curated Order</option>
+            <option value="az">Title A–Z</option>
+            <option value="za">Title Z–A</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <span id="resultsCount">Showing 0 frames</span>
+        <button class="reset-filters-link" id="resetFiltersBtn" hidden>Reset all filters</button>
+      </div>
+
+      <div class="masonry-grid" id="photoGrid"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p>No wildlife frames match your current filter.</p>
+        <button class="btn-primary" id="emptyResetBtn">Show All Frames</button>
+      </div>
+
+      <div class="load-more-wrap" id="loadMoreWrap" hidden>
+        <button class="btn-ghost" id="loadMoreBtn">Load More Frames</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: SPECIES GUIDE & INDIVIDUAL SPECIES PAGES -->
+  <main id="view-species" class="view">
+    <section class="page-hero-compact" id="speciesListHeader">
+      <span class="section-kicker">WILDLIFE INDEX</span>
+      <h1 class="section-title">Species Field Guide</h1>
+      <p class="section-desc">Hover over any species to preview one of my photographs and field facts—click any species to open its dedicated profile page and full gallery.</p>
+      <div class="species-search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="speciesSearchInput" placeholder="Filter species by name, scientific name, or habitat..." autocomplete="off" />
+        </div>
+      </div>
+    </section>
+
+    <section class="species-stage" id="speciesListStage">
+      <div class="species-layout">
+        <div class="species-list" id="speciesList"></div>
+        <aside class="species-hover-card" id="speciesHoverCard">
+          <div class="shc-img-wrap">
+            <img id="shcImg" src="" alt="Species preview" />
+            <span class="shc-count" id="shcCount">0 frames</span>
+          </div>
+          <div class="shc-body">
+            <span class="section-kicker" id="shcSci">Scientific Name</span>
+            <h3 id="shcName">Hover a Species</h3>
+            <p id="shcDesc">Move your cursor over any species in the list to preview a photograph and field notes.</p>
+            <div class="shc-meta" id="shcMeta"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Dedicated Species Profile Page -->
+    <section class="species-detail-stage" id="speciesDetailStage" hidden>
+      <button class="btn-ghost btn-sm" id="speciesBackBtn">&larr; Back to All Species</button>
+      <div class="species-hero-card">
+        <div class="species-hero-img"><img id="spDetailImg" src="" alt="" /></div>
+        <div class="species-hero-info">
+          <span class="section-kicker" id="spDetailSci">Scientific Name</span>
+          <h1 id="spDetailName">Species Name</h1>
+          <p class="species-detail-summary" id="spDetailSummary"></p>
+          <div class="species-facts-grid" id="spDetailFacts"></div>
+        </div>
+      </div>
+      <h2 class="species-gallery-heading" id="spDetailGalleryTitle">Captured Frames</h2>
+      <div class="species-photos-grid" id="spDetailPhotos"></div>
+    </section>
+  </main>
+
+  <!-- VIEW 2B: FEATURED SERIES -->
+  <main id="view-series" class="view">
+    <section class="page-hero-compact">
+      <span class="section-kicker">VISUAL STORIES</span>
+      <h1 class="section-title">Featured Field Series</h1>
+      <p class="section-desc">Focused multi-frame studies following individual species, families, and expeditions.</p>
+    </section>
+    <section class="series-container" id="seriesContainer"></section>
+  </main>
+
+  <!-- VIEW 3: WILD GAMES -->
+  <main id="view-games" class="view">
+    <section class="page-hero-compact">
+      <span class="section-kicker">INTERACTIVE PLAYGROUND</span>
+      <h1 class="section-title">Wild Games</h1>
+      <p class="section-desc">Five wildlife games powered by PV's actual field photographs.</p>
+
+      <div class="game-tabs" role="tablist">
+        <button class="game-tab is-active" data-game="quiz">1. Species Quiz</button>
+        <button class="game-tab" data-game="memory">2. Memory Match</button>
+        <button class="game-tab" data-game="zoom">3. Zoomed Detective</button>
+        <button class="game-tab" data-game="blitz">4. 60s Wild Blitz</button>
+        <button class="game-tab" data-game="puzzle">5. Sliding Puzzle</button>
+      </div>
+    </section>
+
+    <section class="games-stage">
+      <!-- GAME 1: SPECIES QUIZ -->
+      <div class="game-panel is-active" id="game-quiz">
+        <div class="game-hud">
+          <div class="hud-stat"><span>Score</span><strong id="quizScore">0</strong></div>
+          <div class="hud-stat"><span>Streak</span><strong id="quizStreak">0</strong></div>
+          <div class="hud-stat"><span>Round</span><strong id="quizRound">1 / 10</strong></div>
+          <div class="hud-stat"><span>Best</span><strong id="quizBest">0</strong></div>
+          <button class="btn-ghost btn-sm" id="quizRestartBtn">New Game</button>
+        </div>
+
+        <div class="quiz-layout" id="quizPlayArea">
+          <div class="quiz-image-wrap"><img id="quizImg" src="" alt="Guess the wildlife species" /></div>
+          <div class="quiz-controls">
+            <span class="section-kicker">IDENTIFY THIS FRAME</span>
+            <h2 class="quiz-prompt">Which wildlife frame is this?</h2>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback" hidden></div>
+            <button class="btn-primary" id="quizNextBtn" hidden>Next Frame &rarr;</button>
+          </div>
+        </div>
+
+        <div class="game-complete" id="quizDoneArea" hidden>
+          <h2>Expedition Complete!</h2>
+          <p id="quizSummaryText"></p>
+          <button class="btn-primary" id="quizPlayAgainBtn">Play Again</button>
+        </div>
+      </div>
+
+      <!-- GAME 2: MEMORY MATCH -->
+      <div class="game-panel" id="game-memory">
+        <div class="game-hud">
+          <div class="hud-stat"><span>Moves</span><strong id="memMoves">0</strong></div>
+          <div class="hud-stat"><span>Pairs</span><strong id="memPairs">0 / 6</strong></div>
+          <div class="hud-stat"><span>Time</span><strong id="memTime">0s</strong></div>
+          <div class="hud-stat"><span>Best Moves</span><strong id="memBest">--</strong></div>
+          <div class="mem-diff-group">
+            <button class="seg-btn is-active" data-pairs="6">Easy (6)</button>
+            <button class="seg-btn" data-pairs="8">Medium (8)</button>
+            <button class="seg-btn" data-pairs="12">Hard (12)</button>
+          </div>
+          <button class="btn-ghost btn-sm" id="memRestartBtn">Shuffle Board</button>
+        </div>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <div class="game-complete" id="memDoneArea" hidden>
+          <h2>All Pairs Matched!</h2>
+          <p id="memSummaryText"></p>
+          <button class="btn-primary" id="memPlayAgainBtn">Deal New Cards</button>
+        </div>
+      </div>
+
+      <!-- GAME 3: ZOOMED-IN DETECTIVE -->
+      <div class="game-panel" id="game-zoom">
+        <div class="game-hud">
+          <div class="hud-stat"><span>Score</span><strong id="zoomScore">0</strong></div>
+          <div class="hud-stat"><span>Zoom</span><strong id="zoomLevel">3.4x</strong></div>
+          <div class="hud-stat"><span>Best</span><strong id="zoomBest">0</strong></div>
+          <button class="btn-ghost btn-sm" id="zoomHintBtn">Zoom Out Hint (-30 pts)</button>
+          <button class="btn-ghost btn-sm" id="zoomSkipBtn">Next Frame</button>
+        </div>
+        <div class="quiz-layout">
+          <div class="zoom-viewport"><img id="zoomImg" src="" alt="Zoomed-in wildlife detail" /></div>
+          <div class="quiz-controls">
+            <span class="section-kicker">CLOSE-UP CHALLENGE</span>
+            <h2 class="quiz-prompt">Which Gallery does this belong to?</h2>
+            <p class="zoom-sub">Inspect the feathers, scales, or light — zoom out if you need a clue.</p>
+            <div class="quiz-options" id="zoomOptions"></div>
+            <div class="quiz-feedback" id="zoomFeedback" hidden></div>
+            <button class="btn-primary" id="zoomNextBtn" hidden>Next Mystery Frame &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME 4: 60-SECOND WILD BLITZ -->
+      <div class="game-panel" id="game-blitz">
+        <div class="game-hud">
+          <div class="hud-stat"><span>Time Left</span><strong id="blitzTime">60s</strong></div>
+          <div class="hud-stat"><span>Score</span><strong id="blitzScore">0</strong></div>
+          <div class="hud-stat"><span>Combo</span><strong id="blitzCombo">x1</strong></div>
+          <div class="hud-stat"><span>Best</span><strong id="blitzBest">0</strong></div>
+          <button class="btn-primary btn-sm" id="blitzStartBtn">Start 60s Blitz</button>
+        </div>
+        <div class="blitz-bar-wrap"><div class="blitz-bar-fill" id="blitzBar"></div></div>
+
+        <div class="quiz-layout" id="blitzPlayArea" hidden>
+          <div class="quiz-image-wrap"><img id="blitzImg" src="" alt="Blitz wildlife frame" /></div>
+          <div class="quiz-controls">
+            <span class="section-kicker">SPEED ROUND</span>
+            <h2 class="quiz-prompt">Quick! Name this frame:</h2>
+            <div class="quiz-options" id="blitzOptions"></div>
+          </div>
+        </div>
+
+        <div class="game-complete" id="blitzIdleArea">
+          <h2>60-Second Wild Blitz</h2>
+          <p>Identify as many wildlife frames as you can in 60 seconds. Consecutive hits build a combo multiplier!</p>
+          <button class="btn-primary" id="blitzBigStartBtn">Start Countdown</button>
+        </div>
+      </div>
+
+      <!-- GAME 5: 3x3 SLIDING PUZZLE -->
+      <div class="game-panel" id="game-puzzle">
+        <div class="game-hud">
+          <div class="hud-stat"><span>Moves</span><strong id="puzMoves">0</strong></div>
+          <div class="hud-stat"><span>Target</span><strong id="puzTitle">Wildlife Frame</strong></div>
+          <button class="btn-ghost btn-sm" id="puzPeekBtn">Hold to Peek</button>
+          <button class="btn-ghost btn-sm" id="puzNewBtn">New Photo Puzzle</button>
+        </div>
+        <div class="puzzle-wrap">
+          <div class="puzzle-board" id="puzzleBoard"></div>
+          <div class="puzzle-peek" id="puzzlePeek" hidden><img id="puzPeekImg" src="" alt="Original reference" /></div>
+        </div>
+        <div class="game-complete" id="puzDoneArea" hidden>
+          <h2>Puzzle Solved!</h2>
+          <p id="puzSummaryText"></p>
+          <button class="btn-primary" id="puzPlayAgainBtn">Play Another Photo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 4: ABOUT ME -->
+  <main id="view-about" class="view">
+    <section class="about-hero">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-photo-frame">
+            <img id="aboutFeatureImg" src="" alt="PV In The Wild Field Portrait" />
+            <div class="about-photo-badge">@pvinthewild</div>
+          </div>
+          <div class="about-mini-strip" id="aboutMiniStrip"></div>
+        </div>
+
+        <div class="about-copy">
+          <span class="section-kicker">ABOUT ME &middot; SALALAH, OMAN</span>
+          <h1 class="about-title">Paramveer Singh</h1>
+          <p class="about-lead">
+            I’m <strong>Paramveer Singh</strong>, a 15-year-old wildlife photographer, embedded electronics builder, and student based in <strong>Salalah, Oman</strong>.
+          </p>
+          <p>
+            Growing up in the Dhofar region—where desert landscapes meet lush monsoon wadis and coastal wetlands—has shaped how I observe and document the natural world. Through my lens (<strong>@pvinthewild</strong>), I focus on avian behavior, elusive reptiles, and the quiet ecosystems of southern Oman, using my <strong>Canon EOS 100D</strong> and <strong>Sigma 150–600mm</strong> telephoto setup to capture moments that often go unnoticed. My work has been featured in the <strong>Oman Observer</strong> and recognized in international youth wildlife photography competitions.
+          </p>
+          <p>
+            Beyond the field, I’m deeply passionate about hardware engineering, robotics, and making things from scratch. Whether I’m designing 3D-printed mechanical frames in <strong>Onshape</strong>, prototyping <strong>ESP32-based handheld cyberdecks</strong> and <strong>micro-quadcopters</strong>, or building <strong>underwater ROVs</strong>, I love bridging the gap between code, circuits, and real-world utility—often combining my engineering projects with wildlife monitoring. Currently in Grade 10, I’m working toward studying <strong>Mechatronics or Robotics in Germany</strong> after high school, driven by a simple goal: to keep exploring, building, and telling stories through both technology and nature.
+          </p>
+
+          <div class="about-pillars">
+            <div class="pillar reveal"><h3>Field Gear</h3><p>Canon EOS 100D paired with the Sigma 150–600mm telephoto lens for avian &amp; reptile detail.</p></div>
+            <div class="pillar reveal"><h3>Recognition</h3><p>Featured in the Oman Observer and recognized in international youth wildlife competitions.</p></div>
+            <div class="pillar reveal"><h3>Maker &amp; Robotics</h3><p>Onshape 3D design, ESP32 cyberdecks, micro-quadcopters, and underwater ROVs.</p></div>
+          </div>
+
+          <div class="archive-stats-box reveal">
+            <h3>Portfolio Breakdown</h3>
+            <div id="archiveBreakdown"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-galleries-preview">
+      <div class="section-head-center">
+        <span class="section-kicker">EXPLORE BY COLLECTION</span>
+        <h2 class="section-title">Jump Into Any Gallery</h2>
+      </div>
+      <div class="gallery-cards-grid" id="aboutGalleryCards"></div>
+    </section>
+
+    <section class="about-insta-end">
+      <div class="insta-end-card reveal">
+        <span class="section-kicker">FOLLOW THE JOURNEY</span>
+        <h2>See New Field Dispatches on Instagram</h2>
+        <p>Behind-the-scenes stories, reels from the hide, and latest wildlife drops — follow along at <strong>@pvinthewild</strong>.</p>
+        <a class="insta-cta-button" href="https://www.instagram.com/pvinthewild/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>Follow @pvinthewild on Instagram</span>
+          <span class="arrow">&#8599;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <strong>PARAMVEER SINGH &middot; PV IN THE WILD</strong>
+        <span>Salalah, Oman &middot; Wildlife &amp; Avian Photography &middot; @pvinthewild</span>
+      </div>
+      <div class="footer-right">
+        <button class="footer-link" data-view="galleries">Galleries</button>
+        <button class="footer-link" data-view="species">Species Guide</button>
+        <button class="footer-link" data-view="series">Series</button>
+        <button class="footer-link" data-view="games">Wild Games</button>
+        <button class="footer-link" data-view="about">About Me</button>
+        <a class="footer-insta-btn" href="https://www.instagram.com/pvinthewild/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          <span>@pvinthewild</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox" hidden>
+    <div class="lightbox-backdrop" id="lbBackdrop"></div>
+    <div class="lightbox-topbar">
+      <div class="lb-counter" id="lbCounter">1 / 348</div>
+      <div class="lb-actions">
+        <button class="lb-icon-btn" id="lbWallBtn" title="Preview as a framed wall print"><span>Wall Frame</span></button>
+        <button class="lb-icon-btn" id="lbCopyCaptionBtn" title="Copy Instagram caption for this frame"><span>Copy IG Caption</span></button>
+        <button class="lb-icon-btn" id="lbSlideshowBtn" title="Toggle Slideshow (Space)">
+          <svg id="lbPlayIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span id="lbSlideshowLabel">Slideshow</span>
+        </button>
+        <button class="lb-icon-btn" id="lbSaveBtn" title="Save Frame (S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Save</span>
+        </button>
+        <button class="lb-icon-btn lb-close" id="lbCloseBtn" title="Close (Esc)">&times;</button>
+      </div>
+    </div>
+    <button class="lb-nav lb-prev" id="lbPrevBtn" aria-label="Previous photo">&#8592;</button>
+    <button class="lb-nav lb-next" id="lbNextBtn" aria-label="Next photo">&#8594;</button>
+    <div class="lightbox-stage"><img id="lbImg" src="" alt="" /></div>
+    <div class="lightbox-footer">
+      <div class="lb-info">
+        <span class="lb-cat-badge" id="lbCategory">Category</span>
+        <h3 class="lb-title" id="lbTitle">Title</h3>
+        <p class="lb-meta" id="lbMeta">Dimensions &middot; Folder</p>
+      </div>
+      <div class="lb-filmstrip" id="lbFilmstrip"></div>
+    </div>
+  </div>
+
+  <!-- Wall-Frame Print Preview Modal -->
+  <div class="wall-modal" id="wallModal" role="dialog" aria-modal="true" aria-label="Print and Wall Frame Preview" hidden>
+    <div class="wall-topbar">
+      <div class="wall-controls">
+        <span class="wall-label">Frame:</span>
+        <button class="seg-btn is-active" data-frame="obsidian">Obsidian</button>
+        <button class="seg-btn" data-frame="oak">Natural Oak</button>
+        <button class="seg-btn" data-frame="brass">Brushed Brass</button>
+        <span class="wall-label">Wall:</span>
+        <button class="seg-btn is-active" data-wall="forest">Forest Plaster</button>
+        <button class="seg-btn" data-wall="gallery">Gallery White</button>
+        <button class="seg-btn" data-wall="charcoal">Charcoal</button>
+      </div>
+      <button class="lb-icon-btn lb-close" id="wallCloseBtn" title="Close Wall Preview">&times;</button>
+    </div>
+    <div class="wall-room wall-forest" id="wallRoom">
+      <div class="print-frame frame-obsidian" id="printFrame">
+        <div class="print-matte">
+          <img id="wallImg" src="" alt="Framed wildlife print" />
+          <div class="print-plaque">
+            <strong id="wallTitle">Title</strong>
+            <span>Paramveer Singh &middot; @pvinthewild</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="data/photos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
