@@ -8,15 +8,15 @@
   --border-strong: rgba(242, 107, 33, 0.35);
   --text: #f7f3ec;
   --text-muted: #a6b4a8;
-  --accent: #f26b21;
+  --accent: #ff7426;
   --accent-2: #3ca868;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(242, 107, 33, 0.16);
+  --accent-soft: rgba(255, 116, 38, 0.2);
   --good: #3ca868;
   --bad: #e25563;
   --heart: #f24b59;
   --hero-scrim: linear-gradient(to top, rgba(12, 18, 14, 0.97) 0%, rgba(12, 18, 14, 0.52) 48%, rgba(12, 18, 14, 0.22) 100%);
-  --body-bg: #0c120e;
+  --body-bg: radial-gradient(circle at 12% 10%, rgba(255, 116, 38, 0.14) 0%, transparent 42%), radial-gradient(circle at 88% 20%, rgba(60, 168, 104, 0.14) 0%, transparent 45%), #0c120e;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --radius: 8px;
@@ -89,6 +89,7 @@ a { color: inherit; text-decoration: none; }
   background: var(--bg-glass);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  border-top: 3px solid var(--accent);
   border-bottom: 1px solid var(--border);
 }
 
@@ -235,7 +236,7 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-stats { display: flex; align-items: center; gap: 22px; }
 .stat { display: flex; flex-direction: column; }
-.stat strong { font-size: 1.15rem; font-weight: 700; }
+.stat strong { font-size: 1.2rem; font-weight: 700; color: #ff8c42; }
 .stat span { font-size: 0.78rem; color: rgba(238, 245, 236, 0.7); }
 .stat-sep { width: 1px; height: 28px; background: rgba(238, 245, 236, 0.2); }
 
