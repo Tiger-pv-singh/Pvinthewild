@@ -33,6 +33,10 @@
       </nav>
 
       <div class="header-actions">
+        <button class="icon-pill" id="badgesBtn" title="View Explorer Badges">
+          <span>&#127942;</span>
+          <span id="badgesCount">0/6</span>
+        </button>
         <button class="icon-pill" id="themeToggleBtn" title="Switch Light / Dark Theme" aria-label="Toggle theme">
           <span id="themeIcon">&#9728;</span>
           <span id="themeLabel">Light</span>
@@ -469,6 +473,7 @@
         <span class="lb-cat-badge" id="lbCategory">Category</span>
         <h3 class="lb-title" id="lbTitle">Title</h3>
         <p class="lb-meta" id="lbMeta">Dimensions &middot; Folder</p>
+        <div class="lb-exif-row" id="lbExifRow"></div>
       </div>
       <div class="lb-filmstrip" id="lbFilmstrip"></div>
     </div>
@@ -502,8 +507,27 @@
     </div>
   </div>
 
+  <!-- Explorer Badges Modal -->
+  <div class="badges-modal" id="badgesModal" role="dialog" aria-modal="true" aria-label="Explorer Badges" hidden>
+    <div class="badges-backdrop" id="badgesBackdrop"></div>
+    <div class="badges-card">
+      <div class="badges-head">
+        <div>
+          <span class="section-kicker">PORTFOLIO ACHIEVEMENTS</span>
+          <h2>Explorer Badges</h2>
+        </div>
+        <button class="lb-icon-btn lb-close" id="badgesCloseBtn">&times;</button>
+      </div>
+      <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTopBtn" title="Back to top" hidden>&#8593;</button>
+
   <div class="toast" id="toast" hidden></div>
   <script src="data/photos.js"></script>
+  <script src="data/exif.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

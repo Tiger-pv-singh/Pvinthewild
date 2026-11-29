@@ -1,5 +1,6 @@
 (() => {
   const PHOTOS = window.PV_PHOTOS || [];
+  const EXIF = window.PV_EXIF || {};
 
   const CATEGORIES = [
     { id: "all", label: "All Wildlife", desc: "Complete collection of curated wildlife, birding, and field frames." },
@@ -104,12 +105,44 @@
     applyTheme(cur === "dark" ? "light" : "dark");
   });
 
-  // Scroll Progress + Reveal Observer
+  // Scroll Progress + Back to Top + Reveal Observer
   window.addEventListener("scroll", () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
     $("scrollProgress").style.width = `${pct}%`;
+    $("backToTopBtn").hidden = window.scrollY < 450;
   }, { passive: true });
+  $("backToTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  // Explorer Badges
+  const BADGES = [
+    { id: "first_frame", icon: "&#128247;", title: "First Frame", desc: "Open any wildlife photo in the Lightbox." },
+    { id: "curator", icon: "&#10084;", title: "Curator", desc: "Save 3 or more favorite frames." },
+    { id: "scholar", icon: "&#129417;", title: "Species Scholar", desc: "Open a dedicated Species Profile page." },
+    { id: "collector", icon: "&#128444;", title: "Wall Collector", desc: "Preview a photo in Wall-Frame Print mode." },
+    { id: "sharpeye", icon: "&#129413;", title: "Eagle Eye", desc: "Score 300+ in the Species Spotter Quiz." },
+    { id: "gamer", icon: "&#127918;", title: "Wild Gamer", desc: "Complete a round of Memory Match or Puzzle." }
+  ];
+  const unlockedBadges = new Set(JSON.parse(localStorage.getItem("pv_badges") || "[]"));
+
+  function unlockBadge(id) {
+    if (unlockedBadges.has(id)) return;
+    unlockedBadges.add(id);
+    localStorage.setItem("pv_badges", JSON.stringify([...unlockedBadges]));
+    updateBadgesUI();
+    const b = BADGES.find((x) => x.id === id);
+    if (b) showToast(`Badge Unlocked: ${b.title}!`);
+  }
+
+  function updateBadgesUI() {
+    $("badgesCount").textContent = `${unlockedBadges.size}/${BADGES.length}`;
+    $("badgesGrid").innerHTML = BADGES.map((b) => `
+      <div class="badge-item ${unlockedBadges.has(b.id) ? "is-unlocked" : ""}">
+        <span class="badge-icon">${b.icon}</span>
+        <strong>${escapeHtml(b.title)}</strong>
+        <span>${escapeHtml(b.desc)}</span>
+      </div>`).join("");
+  }
 
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -337,6 +370,7 @@
   function showSpeciesHover(spId) {
     const sp = SPECIES_CATALOG.find((s) => s.id === spId);
     if (!sp) return;
+    unlockBadge("scholar");
     const pics = getSpeciesPhotos(sp);
     document.querySelectorAll(".species-item").forEach((el) => el.classList.toggle("is-hovered", el.dataset.speciesId === spId));
     if (pics.length) {
@@ -356,6 +390,7 @@
   function openSpeciesPage(spId) {
     const sp = SPECIES_CATALOG.find((s) => s.id === spId);
     if (!sp) return;
+    unlockBadge("scholar");
     const pics = getSpeciesPhotos(sp);
     $("speciesListHeader").hidden = true;
     $("speciesListStage").hidden = true;
@@ -464,6 +499,7 @@
       const pts = 100 + (quiz.streak - 1) * 20;
       quiz.score += pts;
       if (quiz.score > quiz.best) { quiz.best = quiz.score; localStorage.setItem("pv_quiz_best", quiz.best); }
+      if (quiz.score >= 300) unlockBadge("sharpeye");
       $("quizFeedback").innerHTML = `<strong>Spot on! +${pts} pts</strong> &middot; Gallery: ${escapeHtml(getCatLabel(quiz.current.category))}`;
     } else {
       quiz.streak = 0;
@@ -514,6 +550,7 @@
           const bestKey = `pv_mem_best_${mem.pairsCount}`;
           if (mem.moves < Number(localStorage.getItem(bestKey) || 9999)) localStorage.setItem(bestKey, mem.moves);
           $("memBest").textContent = localStorage.getItem(bestKey);
+          unlockBadge("gamer");
           setTimeout(() => {
             $("memoryGrid").hidden = true;
             $("memSummaryText").textContent = `You matched all ${mem.pairsCount} wildlife pairs in ${mem.moves} moves and ${mem.seconds} seconds!`;
@@ -690,6 +727,7 @@
     if (state.savedIds.has(id)) state.savedIds.delete(id);
     else state.savedIds.add(id);
     localStorage.setItem("pv_saved_ids", JSON.stringify([...state.savedIds]));
+    if (state.savedIds.size >= 3) unlockBadge("curator");
     updateSavedUI();
   }
 
@@ -708,6 +746,7 @@
     renderLightbox();
     $("lightbox").hidden = false;
     document.body.style.overflow = "hidden";
+    unlockBadge("first_frame");
     if (autoPlay && !state.slideshowTimer) toggleSlideshow();
   }
 
@@ -719,6 +758,10 @@
     $("lbTitle").textContent = p.title;
     $("lbCategory").textContent = getCatLabel(p.category);
     $("lbMeta").textContent = `${p.w} \u00d7 ${p.h} px \u00b7 Folder: ${p.folder}`;
+    const ex = EXIF[String(p.id)];
+    $("lbExifRow").innerHTML = ex
+      ? [ex.cam, ex.fl, ex.f, ex.s, ex.iso, ex.date].filter(Boolean).map((v) => `<span class="exif-chip">${escapeHtml(v)}</span>`).join("")
+      : "";
     $("lbCounter").textContent = `${state.lbIndex + 1} / ${lbList.length}`;
     $("lbSaveBtn").classList.toggle("is-saved", state.savedIds.has(p.id));
     const start = Math.max(0, state.lbIndex - 5);
@@ -930,7 +973,11 @@
     $("wallImg").src = encodeURI(p.src);
     $("wallTitle").textContent = p.title;
     $("wallModal").hidden = false;
+    unlockBadge("collector");
   });
+  $("badgesBtn").addEventListener("click", () => { updateBadgesUI(); $("badgesModal").hidden = false; });
+  $("badgesCloseBtn").addEventListener("click", () => { $("badgesModal").hidden = true; });
+  $("badgesBackdrop").addEventListener("click", () => { $("badgesModal").hidden = true; });
   $("wallCloseBtn").addEventListener("click", () => { $("wallModal").hidden = true; });
   $("lbCopyCaptionBtn").addEventListener("click", () => {
     const p = lbList[state.lbIndex];
@@ -953,6 +1000,7 @@
   });
 
   $("statTotal").textContent = PHOTOS.length;
+  updateBadgesUI();
   renderHero();
   renderCategoryBar();
   updateSavedUI();
