@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <!-- Scroll Progress Bar -->
@@ -52,16 +52,16 @@
   <main id="view-galleries" class="view is-active">
     <section class="hero" id="heroSection">
       <div class="hero-backdrop">
-        <img id="heroImg" class="ken-burns" src="" alt="Featured Wildlife Frame" />
+        <img id="heroImg" src="" alt="Featured Wildlife Frame" />
         <div class="hero-scrim"></div>
       </div>
 
       <div class="hero-content">
         <div class="hero-glass-panel animate-rise">
-          <div class="hero-eyebrow">SALALAH, OMAN &middot; @PVINTHEWILD</div>
+          <div class="hero-eyebrow">Salalah, Oman &middot; @pvinthewild</div>
           <h1 class="hero-title">Paramveer <em>Singh</em></h1>
           <p class="hero-subtitle">
-            Wildlife &amp; avian photography from southern Oman's monsoon wadis, desert plains, and coastal khawrs — shot on Canon EOS 100D &amp; Sigma 150–600mm.
+            Wildlife and avian photography from southern Oman and India. Shot on Canon EOS 100D with a Sigma 150–600mm.
           </p>
 
           <div class="hero-cta-row">
@@ -72,11 +72,11 @@
 
         <div class="hero-meta-bar">
           <div class="hero-stats">
-            <div class="stat"><strong id="statTotal">348</strong><span>Curated Frames</span></div>
+            <div class="stat"><strong id="statTotal">348</strong><span>Photos</span></div>
             <div class="stat-sep"></div>
-            <div class="stat"><strong>9</strong><span>Themed Galleries</span></div>
+            <div class="stat"><strong>9</strong><span>Galleries</span></div>
             <div class="stat-sep"></div>
-            <div class="stat"><strong>5</strong><span>Wild Mini-Games</span></div>
+            <div class="stat"><strong>37</strong><span>Species</span></div>
           </div>
 
           <div class="hero-controls">
@@ -92,12 +92,12 @@
     <section class="gallery-section" id="galleryAnchor">
       <div class="gallery-header">
         <div>
-          <span class="section-kicker">CURATED ARCHIVE</span>
-          <h2 class="section-title" id="activeGalleryTitle">All Wildlife &amp; Field Frames</h2>
-          <p class="section-desc" id="activeGalleryDesc">Browse the complete collection or filter by species group, expedition, or orientation.</p>
+          <span class="section-kicker">Galleries</span>
+          <h2 class="section-title" id="activeGalleryTitle">All Wildlife</h2>
+          <p class="section-desc" id="activeGalleryDesc">Filter by species group, expedition, or orientation.</p>
         </div>
         <button class="btn-ghost" id="theatreBtn" title="Launch full-screen slideshow of current gallery">
-          &#9654; Theatre Slideshow
+          Play Slideshow
         </button>
       </div>
 
@@ -128,7 +128,7 @@
           </button>
 
           <button class="tool-btn" id="surpriseBtn" title="Open a random wildlife frame" aria-label="Random wildlife photo">
-            <span>&#10022; Surprise</span>
+            <span>Random</span>
           </button>
 
           <div class="segmented" role="group" aria-label="Layout mode">
@@ -165,9 +165,9 @@
   <!-- VIEW 2: SPECIES GUIDE & INDIVIDUAL SPECIES PAGES -->
   <main id="view-species" class="view">
     <section class="page-hero-compact" id="speciesListHeader">
-      <span class="section-kicker">WILDLIFE INDEX</span>
-      <h1 class="section-title">Species Field Guide</h1>
-      <p class="section-desc">Tap any species to open its dedicated profile page and full gallery—on desktop, hover to preview.</p>
+      <span class="section-kicker">Species Guide</span>
+      <h1 class="section-title">Species Photographed</h1>
+      <p class="section-desc">Select any species to see its profile and photos. On desktop, hover to preview.</p>
       <div class="species-search-row">
         <div class="search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -214,9 +214,9 @@
   <!-- VIEW 2B: FEATURED SERIES -->
   <main id="view-series" class="view">
     <section class="page-hero-compact">
-      <span class="section-kicker">VISUAL STORIES</span>
-      <h1 class="section-title">Featured Field Series</h1>
-      <p class="section-desc">Focused multi-frame studies following individual species, families, and expeditions.</p>
+      <span class="section-kicker">Series</span>
+      <h1 class="section-title">Photo Series</h1>
+      <p class="section-desc">Multi-frame sets following individual species and trips.</p>
     </section>
     <section class="series-container" id="seriesContainer"></section>
   </main>
@@ -224,9 +224,9 @@
   <!-- VIEW 3: WILD GAMES -->
   <main id="view-games" class="view">
     <section class="page-hero-compact">
-      <span class="section-kicker">INTERACTIVE PLAYGROUND</span>
-      <h1 class="section-title">Wild Games</h1>
-      <p class="section-desc">Five wildlife games powered by PV's actual field photographs.</p>
+      <span class="section-kicker">Games</span>
+      <h1 class="section-title">Wildlife Games</h1>
+      <p class="section-desc">Five mini-games built from the photos in this portfolio.</p>
 
       <div class="games-top-row">
         <div class="game-tabs" role="tablist">
@@ -237,7 +237,7 @@
           <button class="game-tab" data-game="puzzle">5. Sliding Puzzle</button>
         </div>
         <button class="icon-pill" id="badgesBtn" title="View Explorer Badges" aria-label="Explorer Badges">
-          <span>&#127942;</span>
+          <span>Badges</span>
           <span id="badgesCount">0/6</span>
         </button>
       </div>
@@ -405,20 +405,20 @@
 
     <section class="about-galleries-preview">
       <div class="section-head-center">
-        <span class="section-kicker">EXPLORE BY COLLECTION</span>
-        <h2 class="section-title">Jump Into Any Gallery</h2>
+        <span class="section-kicker">Collections</span>
+        <h2 class="section-title">Browse by Gallery</h2>
       </div>
       <div class="gallery-cards-grid" id="aboutGalleryCards"></div>
     </section>
 
     <section class="about-insta-end">
       <div class="insta-end-card reveal">
-        <span class="section-kicker">FOLLOW THE JOURNEY</span>
-        <h2>See New Field Dispatches on Instagram</h2>
-        <p>Behind-the-scenes stories, reels from the hide, and latest wildlife drops — follow along at <strong>@pvinthewild</strong>.</p>
+        <span class="section-kicker">Instagram</span>
+        <h2>More from the field on @pvinthewild</h2>
+        <p>Latest wildlife shots and field updates on Instagram.</p>
         <a class="insta-cta-button" href="https://www.instagram.com/pvinthewild/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          <span>Follow @pvinthewild on Instagram</span>
+          <span>Follow @pvinthewild</span>
           <span class="arrow">&#8599;</span>
         </a>
       </div>
@@ -530,8 +530,8 @@
   <button class="back-to-top" id="backToTopBtn" title="Back to top" hidden>&#8593;</button>
 
   <div class="toast" id="toast" hidden></div>
-  <script src="data/photos.js?v=5"></script>
-  <script src="data/exif.js?v=5"></script>
-  <script src="app.js?v=5"></script>
+  <script src="data/photos.js?v=7"></script>
+  <script src="data/exif.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
