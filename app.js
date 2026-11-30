@@ -62,7 +62,9 @@
     { id: "macro", name: "Dragonflies & Wasps", sci: "Anisoptera / Hymenoptera", habitat: "Wadi reeds & gardens", diet: "Predatory insects", status: "Invertebrates", note: "Close-up macro studies including a wasp devouring a cricket.", match: ["dragon fly", "wasp"] }
   ];
 
-  const BATCH_SIZE = 48;
+  const BATCH_SIZE = 24;
+  const thumbUrl = (p) => encodeURI("thumbs/" + p.src);
+  const fullUrl = (p) => encodeURI(p.src);
   let state = {
     view: "galleries",
     category: "all",
@@ -292,7 +294,7 @@
     photoGrid.innerHTML = slice.map((p, idx) => {
       const saved = state.savedIds.has(p.id);
       return `<article class="photo-card reveal" data-id="${p.id}" data-idx="${idx}" tabindex="0">
-        <img src="${encodeURI(p.src)}" alt="${escapeHtml(p.title)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" />
+        <img src="${thumbUrl(p)}" alt="${escapeHtml(p.title)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" />
         <div class="card-overlay">
           <div class="card-top-actions">
             <button class="card-heart ${saved ? "is-saved" : ""}" data-heart="${p.id}" aria-label="Save frame">
@@ -321,7 +323,7 @@
           <button class="btn-ghost series-jump" data-jump="${s.targetCat}">View in Gallery &rarr;</button>
         </div>
         <div class="series-strip">
-          ${items.map((p) => `<div class="series-thumb" data-open-id="${p.id}"><img src="${encodeURI(p.src)}" alt="${escapeHtml(p.title)}" loading="lazy" /></div>`).join("")}
+          ${items.map((p) => `<div class="series-thumb" data-open-id="${p.id}"><img src="${thumbUrl(p)}" alt="${escapeHtml(p.title)}" loading="lazy" /></div>`).join("")}
         </div>
       </div>`;
     }).join("");
@@ -338,7 +340,7 @@
       PHOTOS.find((p) => p.src.toLowerCase().includes("flamingo")),
       PHOTOS.find((p) => p.src.toLowerCase().includes("architect of the wild"))
     ].filter(Boolean);
-    $("aboutMiniStrip").innerHTML = miniPicks.map((p) => `<img src="${encodeURI(p.src)}" alt="${escapeHtml(p.title)}" data-open-id="${p.id}" loading="lazy" />`).join("");
+    $("aboutMiniStrip").innerHTML = miniPicks.map((p) => `<img src="${thumbUrl(p)}" alt="${escapeHtml(p.title)}" data-open-id="${p.id}" loading="lazy" />`).join("");
 
     const cats = CATEGORIES.filter((c) => c.id !== "all").map((c) => ({ label: c.label, count: getCategoryCount(c.id) }));
     const maxC = Math.max(...cats.map((c) => c.count), 1);
@@ -352,7 +354,7 @@
     $("aboutGalleryCards").innerHTML = CATEGORIES.filter((c) => c.id !== "all").map((c) => {
       const first = PHOTOS.find((p) => p.category === c.id);
       return `<button class="gallery-jump-card reveal" data-jump="${c.id}">
-        <img src="${first ? encodeURI(first.src) : ""}" alt="${escapeHtml(c.label)}" loading="lazy" />
+        <img src="${first ? thumbUrl(first) : ""}" alt="${escapeHtml(c.label)}" loading="lazy" />
         <div class="gallery-jump-scrim"><strong>${escapeHtml(c.label)}</strong><span>${getCategoryCount(c.id)} frames &rarr;</span></div>
       </button>`;
     }).join("");
@@ -409,7 +411,7 @@
     $("spDetailGalleryTitle").textContent = `${sp.name} — Captured Frames (${pics.length})`;
     $("spDetailPhotos").innerHTML = pics.map((p) => `
       <article class="photo-card" data-species-photo="${p.id}" tabindex="0">
-        <img src="${encodeURI(p.src)}" alt="${escapeHtml(p.title)}" width="${p.w}" height="${p.h}" loading="lazy" />
+        <img src="${thumbUrl(p)}" alt="${escapeHtml(p.title)}" width="${p.w}" height="${p.h}" loading="lazy" />
         <div class="card-overlay">
           <div class="card-top-actions"></div>
           <div class="card-info">
@@ -527,7 +529,7 @@
       <button class="mem-card" data-mem-idx="${idx}" aria-label="Memory card">
         <div class="mem-inner">
           <div class="mem-face mem-front">PV</div>
-          <div class="mem-face mem-back"><img src="${encodeURI(c.src)}" alt="${escapeHtml(c.title)}" /></div>
+          <div class="mem-face mem-back"><img src="${thumbUrl(c)}" alt="${escapeHtml(c.title)}" /></div>
         </div>
       </button>`).join("");
     mem.timer = setInterval(() => { mem.seconds++; $("memTime").textContent = `${mem.seconds}s`; }, 1000);
@@ -767,8 +769,10 @@
     const end = Math.min(lbList.length, state.lbIndex + 6);
     $("lbFilmstrip").innerHTML = lbList.slice(start, end).map((item, offset) => {
       const realIdx = start + offset;
-      return `<img class="lb-strip-thumb ${realIdx === state.lbIndex ? "is-active" : ""}" src="${encodeURI(item.src)}" data-lb-idx="${realIdx}" alt="" />`;
+      return `<img class="lb-strip-thumb ${realIdx === state.lbIndex ? "is-active" : ""}" src="${thumbUrl(item)}" data-lb-idx="${realIdx}" alt="" />`;
     }).join("");
+    const nextItem = lbList[(state.lbIndex + 1) % lbList.length];
+    if (nextItem) { const pre = new Image(); pre.src = fullUrl(nextItem); }
   }
 
   function closeLightbox() {
