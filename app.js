@@ -106,6 +106,49 @@
     applyTheme(cur === "dark" ? "light" : "dark");
   });
 
+  // Cursor Bird Companion (desktop fine pointer only)
+  const cursorBird = $("cursorBird");
+  let birdEnabled = localStorage.getItem("pv_bird") !== "off";
+  function updateBirdToggleUI() {
+    $("birdToggleBtn").classList.toggle("is-active", birdEnabled);
+    $("birdToggleLabel").textContent = birdEnabled ? "Bird: On" : "Bird: Off";
+    if (!birdEnabled && cursorBird) cursorBird.classList.remove("is-visible");
+  }
+  updateBirdToggleUI();
+  $("birdToggleBtn").addEventListener("click", () => {
+    birdEnabled = !birdEnabled;
+    localStorage.setItem("pv_bird", birdEnabled ? "on" : "off");
+    updateBirdToggleUI();
+  });
+
+  if (cursorBird && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let tx = -100, ty = -100, bx = -100, by = -100, facing = 1, active = false;
+    window.addEventListener("pointermove", (e) => {
+      tx = e.clientX - 24;
+      ty = e.clientY - 28;
+      if (!active) { bx = tx; by = ty; active = true; }
+    }, { passive: true });
+    document.addEventListener("mouseleave", () => cursorBird.classList.remove("is-visible"));
+
+    function animateBird() {
+      const modalOpen = !$("lightbox").hidden || !$("wallModal").hidden || !$("badgesModal").hidden;
+      if (birdEnabled && active && !modalOpen) {
+        const dx = tx - bx;
+        const dy = ty - by;
+        bx += dx * 0.1;
+        by += dy * 0.1;
+        if (Math.abs(dx) > 1.5) facing = dx >= 0 ? 1 : -1;
+        const tilt = Math.max(-22, Math.min(22, dy * 0.35));
+        cursorBird.classList.add("is-visible");
+        cursorBird.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0) scaleX(${facing}) rotate(${tilt.toFixed(1)}deg)`;
+      } else {
+        cursorBird.classList.remove("is-visible");
+      }
+      requestAnimationFrame(animateBird);
+    }
+    requestAnimationFrame(animateBird);
+  }
+
   // Scroll Progress + Hero Parallax + Back to Top + Reveal Observer
   window.addEventListener("scroll", () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
