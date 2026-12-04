@@ -106,14 +106,28 @@
     applyTheme(cur === "dark" ? "light" : "dark");
   });
 
-  // Scroll Progress + Back to Top + Reveal Observer
+  // Scroll Progress + Hero Parallax + Back to Top + Reveal Observer
   window.addEventListener("scroll", () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
     $("scrollProgress").style.width = `${pct}%`;
     $("backToTopBtn").hidden = window.scrollY < 450;
+    const heroImg = $("heroImg");
+    if (heroImg && window.scrollY < window.innerHeight) {
+      heroImg.style.transform = `translate3d(0, ${Math.round(window.scrollY * 0.18)}px, 0) scale(1.05)`;
+    }
   }, { passive: true });
   $("backToTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  // Liquid Glass interactive pointer refraction
+  const glassPanel = document.querySelector(".hero-glass-panel");
+  if (glassPanel) {
+    glassPanel.addEventListener("pointermove", (e) => {
+      const r = glassPanel.getBoundingClientRect();
+      glassPanel.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+      glassPanel.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+  }
 
   // Explorer Badges
   const BADGES = [
@@ -294,7 +308,7 @@
     photoGrid.innerHTML = slice.map((p, idx) => {
       const saved = state.savedIds.has(p.id);
       return `<article class="photo-card reveal" data-id="${p.id}" data-idx="${idx}" tabindex="0">
-        <img src="${thumbUrl(p)}" alt="${escapeHtml(p.title)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" />
+        <img src="${thumbUrl(p)}" alt="${escapeHtml(p.title)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" />
         <div class="card-overlay">
           <div class="card-top-actions">
             <button class="card-heart ${saved ? "is-saved" : ""}" data-heart="${p.id}" aria-label="Save frame">
@@ -411,7 +425,7 @@
     $("spDetailGalleryTitle").textContent = `${sp.name} — Captured Frames (${pics.length})`;
     $("spDetailPhotos").innerHTML = pics.map((p) => `
       <article class="photo-card" data-species-photo="${p.id}" tabindex="0">
-        <img src="${thumbUrl(p)}" alt="${escapeHtml(p.title)}" width="${p.w}" height="${p.h}" loading="lazy" />
+        <img src="${thumbUrl(p)}" alt="${escapeHtml(p.title)}" width="${p.w}" height="${p.h}" loading="lazy" onload="this.classList.add('is-loaded')" />
         <div class="card-overlay">
           <div class="card-top-actions"></div>
           <div class="card-info">
@@ -1012,6 +1026,12 @@
   }, { passive: true });
 
   document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement.tagName !== "INPUT" && $("lightbox").hidden) {
+      e.preventDefault();
+      switchView("galleries", true);
+      searchInput.focus();
+      return;
+    }
     if (e.key === "Escape") {
       if (!$("wallModal").hidden) { $("wallModal").hidden = true; return; }
       if (!$("badgesModal").hidden) { $("badgesModal").hidden = true; document.body.style.overflow = ""; return; }
