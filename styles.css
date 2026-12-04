@@ -749,7 +749,12 @@ a { color: inherit; text-decoration: none; }
 .cursor-bird .bird-wing {
   transform-box: fill-box;
   transform-origin: 40% 95%;
-  animation: birdFlap 0.36s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+  animation: birdFlap 0.34s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+.cursor-bird .bird-wing-far {
+  transform-box: fill-box;
+  transform-origin: 35% 95%;
+  animation: birdFlap 0.34s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.05s infinite alternate;
 }
 @keyframes birdBob {
   0% { transform: translateY(0px); }
