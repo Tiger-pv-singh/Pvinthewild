@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <!-- Scroll Progress Bar -->
@@ -442,9 +442,6 @@
         <button class="footer-link" data-view="series">Series</button>
         <button class="footer-link" data-view="games">Wild Games</button>
         <button class="footer-link" data-view="about">About Me</button>
-        <button class="icon-pill" id="birdToggleBtn" title="Switch or toggle cursor bird companion" aria-label="Switch cursor bird">
-          <span id="birdToggleLabel">Bird: Kingfisher</span>
-        </button>
         <button class="icon-pill" id="ambientBtn" title="Toggle Ambient Field Audio" aria-label="Toggle ambient sound">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
           <span id="ambientLabel">Ambience</span>
@@ -536,12 +533,18 @@
   <!-- Back to Top Button -->
   <button class="back-to-top" id="backToTopBtn" title="Back to top" hidden>&#8593;</button>
 
+  <!-- Floating Bird Switcher (Desktop) -->
+  <button class="bird-switcher-pill" id="birdToggleBtn" title="Click to switch species bird or turn off" aria-label="Switch cursor bird">
+    <span class="bird-dot"></span>
+    <span id="birdToggleLabel">Bird: Kingfisher</span>
+  </button>
+
   <!-- Realistic Species Cursor Companion (Populated dynamically by app.js) -->
   <div class="cursor-bird" id="cursorBird" aria-hidden="true"></div>
 
   <div class="toast" id="toast" hidden></div>
-  <script src="data/photos.js?v=14"></script>
-  <script src="data/exif.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="data/photos.js?v=15"></script>
+  <script src="data/exif.js?v=15"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
