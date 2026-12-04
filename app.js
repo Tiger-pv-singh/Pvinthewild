@@ -106,33 +106,216 @@
     applyTheme(cur === "dark" ? "light" : "dark");
   });
 
-  // Cursor Bird Companion (desktop fine pointer only)
+  // Realistic Species Cursor Bird Companion (desktop fine pointer only)
+  const CURSOR_BIRDS = [
+    {
+      id: "kingfisher",
+      label: "Kingfisher",
+      name: "Grey-headed Kingfisher",
+      svg: `<svg viewBox="0 0 110 76" width="68" height="47">
+        <defs>
+          <linearGradient id="kfWingTop" x1="10%" y1="0%" x2="90%" y2="100%"><stop offset="0%" stop-color="#4fd2ff"/><stop offset="45%" stop-color="#197ae0"/><stop offset="82%" stop-color="#0f3e8c"/><stop offset="100%" stop-color="#11161d"/></linearGradient>
+          <linearGradient id="kfWingFar" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#228ce6"/><stop offset="100%" stop-color="#0b2754"/></linearGradient>
+          <radialGradient id="kfBelly" cx="55%" cy="45%" r="60%"><stop offset="0%" stop-color="#f08c42"/><stop offset="65%" stop-color="#c9571e"/><stop offset="100%" stop-color="#8c320d"/></radialGradient>
+          <linearGradient id="kfHead" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e3e7ea"/><stop offset="60%" stop-color="#b8c1c7"/><stop offset="100%" stop-color="#879299"/></linearGradient>
+          <linearGradient id="kfBill" x1="0%" y1="0%" x2="100%" y2="50%"><stop offset="0%" stop-color="#ff5b3b"/><stop offset="65%" stop-color="#d93218"/><stop offset="100%" stop-color="#8f1c0b"/></linearGradient>
+        </defs>
+        <g class="bird-body">
+          <path class="bird-wing-far" d="M46 34 Q55 12 71 17 Q65 28 56 35 Z" fill="url(#kfWingFar)" opacity="0.88"/>
+          <path d="M12 43 L34 38 L36 43 L14 48 Z" fill="#1b82e0"/><path d="M15 47 L35 41 L35 45 L18 51 Z" fill="#10529e"/>
+          <path d="M27 38 Q36 33 43 36 L39 41 Q31 41 27 38 Z" fill="#3bc9ff" opacity="0.85"/>
+          <path d="M33 37 Q48 29 63 34 L59 42 Q45 41 33 39 Z" fill="#15191f"/>
+          <path d="M34 39 Q49 54 68 43 Q71 37 64 34 Q50 38 34 39 Z" fill="url(#kfBelly)"/>
+          <path d="M58 34 Q60 20 73 21 Q82 22 81 32 Q75 39 64 38 Z" fill="url(#kfHead)"/>
+          <path d="M64 36 Q73 39 79 34 Q75 31 67 33 Z" fill="#f5f8fa"/>
+          <path d="M74 28 L81 28.5 L75 30.5 Z" fill="#1c2228" opacity="0.75"/>
+          <circle cx="74.5" cy="27.8" r="2.1" fill="#090b0d"/><circle cx="75.1" cy="27.1" r="0.65" fill="#ffffff"/>
+          <polygon points="80,26.5 106,30 80,32.8" fill="url(#kfBill)"/>
+          <line x1="80" y1="29.8" x2="105" y2="30" stroke="#6e1307" stroke-width="0.75"/>
+          <g class="bird-wing">
+            <path d="M36 37 Q39 8 63 11 Q60 23 53 36 Z" fill="url(#kfWingTop)"/>
+            <path d="M40 34 Q44 16 58 18 Q55 27 50 35 Z" fill="#46c6ff" opacity="0.65"/>
+            <path d="M38 35 L43 13 M42 35 L49 12 M46 35 L54 12 M50 35 L59 13" stroke="#0c2345" stroke-width="0.9" opacity="0.6"/>
+          </g>
+        </g>
+      </svg>`
+    },
+    {
+      id: "osprey",
+      label: "Osprey",
+      name: "Western Osprey",
+      svg: `<svg viewBox="0 0 116 78" width="74" height="50">
+        <defs>
+          <linearGradient id="ospWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4e3b2e"/><stop offset="70%" stop-color="#2e221a"/><stop offset="100%" stop-color="#17120e"/></linearGradient>
+          <linearGradient id="ospBelly" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fcfaf5"/><stop offset="100%" stop-color="#d8d2c7"/></linearGradient>
+        </defs>
+        <g class="bird-body">
+          <path class="bird-wing-far" d="M48 36 Q64 8 88 18 Q77 30 60 37 Z" fill="#2c2119" opacity="0.88"/>
+          <path d="M10 42 L34 38 L35 45 L12 49 Z" fill="#3a2c22"/>
+          <path d="M14 45 L33 41" stroke="#c9bfb2" stroke-width="1" stroke-dasharray="3 2"/>
+          <path d="M32 39 Q50 52 72 41 Q74 35 66 33 Q48 36 32 39 Z" fill="url(#ospBelly)"/>
+          <path d="M55 37 Q62 39 67 36" stroke="#7d6452" stroke-width="1.4" stroke-dasharray="2 2" fill="none"/>
+          <path d="M62 34 Q64 21 75 21 Q83 22 83 31 Q77 37 67 36 Z" fill="#f7f4ed"/>
+          <path d="M63 29 L82 28 L77 33 L64 33 Z" fill="#291f18"/>
+          <circle cx="77" cy="26.8" r="2" fill="#f5b82e"/><circle cx="77" cy="26.8" r="1.1" fill="#0d0d0d"/><circle cx="77.5" cy="26.3" r="0.45" fill="#fff"/>
+          <path d="M82 25.5 Q91 25.5 92 31.5 Q88 29.5 82 29.5 Z" fill="#1d2228"/>
+          <path d="M82 25.5 Q85 25.5 86 27.5 L82 27.5 Z" fill="#6b7f91"/>
+          <g class="bird-wing">
+            <path d="M34 38 Q42 5 74 13 Q66 28 54 38 Z" fill="url(#ospWing)"/>
+            <path d="M38 35 L46 12 M44 35 L54 12 M50 35 L62 13" stroke="#140f0b" stroke-width="1" opacity="0.65"/>
+            <path d="M40 35 Q51 24 63 24" stroke="#8c7767" stroke-width="0.9" fill="none" opacity="0.5"/>
+          </g>
+        </g>
+      </svg>`
+    },
+    {
+      id: "hoopoe",
+      label: "Hoopoe",
+      name: "Eurasian Hoopoe",
+      svg: `<svg viewBox="0 0 112 76" width="68" height="47">
+        <g class="bird-body">
+          <path class="bird-wing-far" d="M48 36 Q59 13 73 19 Q66 29 57 36 Z" fill="#1e1e1e" opacity="0.82"/>
+          <path d="M12 41 L35 38 L36 44 L13 48 Z" fill="#181818"/><path d="M19 40 L25 39 L26 45 L20 46 Z" fill="#f5f5f5"/>
+          <path d="M33 38 Q48 51 67 42 Q70 35 63 33 Q47 36 33 38 Z" fill="#d98548"/>
+          <path d="M58 34 Q61 21 72 22 Q79 23 79 31 Q74 37 64 36 Z" fill="#e08d50"/>
+          <!-- Iconic Black-tipped Crest Fan -->
+          <path d="M62 23 Q54 11 49 15 Q56 20 60 25 Z" fill="#e08d50"/><path d="M49 15 L53 13 L55 16 Z" fill="#141414"/>
+          <path d="M65 22 Q60 9 56 12 Q61 18 63 23 Z" fill="#e08d50"/><path d="M56 12 L60 11 L61 14 Z" fill="#141414"/>
+          <path d="M69 21 Q67 9 63 11 Q66 17 67 22 Z" fill="#e08d50"/><path d="M63 11 L67 11 L67 14 Z" fill="#141414"/>
+          <circle cx="74" cy="26.5" r="1.6" fill="#0d0d0d"/><circle cx="74.4" cy="26" r="0.45" fill="#fff"/>
+          <!-- Long Curved Bill -->
+          <path d="M78 27 Q94 27.5 106 33 Q92 30 78 29.8 Z" fill="#2a2421"/>
+          <g class="bird-wing">
+            <path d="M35 38 Q40 9 64 14 Q60 26 52 38 Z" fill="#1a1a1a"/>
+            <path d="M39 30 L58 21 L59 25 L38 34 Z" fill="#f5f3ee"/>
+            <path d="M42 22 L59 15 L60 18 L41 26 Z" fill="#f5f3ee"/>
+          </g>
+        </g>
+      </svg>`
+    },
+    {
+      id: "bee-eater",
+      label: "Bee-eater",
+      name: "Green Bee-eater",
+      svg: `<svg viewBox="0 0 116 76" width="70" height="46">
+        <defs>
+          <linearGradient id="beGreen" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6ee87a"/><stop offset="55%" stop-color="#2eab50"/><stop offset="100%" stop-color="#166b30"/></linearGradient>
+        </defs>
+        <g class="bird-body">
+          <path class="bird-wing-far" d="M49 36 Q60 14 74 19 Q66 30 57 36 Z" fill="#248f42" opacity="0.85"/>
+          <!-- Long Central Tail Streamers -->
+          <path d="M3 45 L38 40 L38 43 L5 47 Z" fill="#1b7838"/>
+          <path d="M16 40 L39 38 L39 44 L18 47 Z" fill="#2ab352"/>
+          <path d="M36 39 Q50 50 69 41 Q71 35 65 33 Q50 36 36 39 Z" fill="url(#beGreen)"/>
+          <path d="M62 35 Q69 37 74 33 Q70 30 64 32 Z" fill="#47d1ff" opacity="0.75"/>
+          <path d="M61 34 Q63 22 73 22 Q80 23 80 31 Q75 36 66 35 Z" fill="#46c959"/>
+          <!-- Golden Crown & Black Eye Mask -->
+          <path d="M64 23 Q70 20 76 23" stroke="#e09a38" stroke-width="2" fill="none"/>
+          <path d="M69 27 L80 27.5 L78 30 L68 29.5 Z" fill="#141714"/>
+          <circle cx="75.5" cy="27.5" r="1.7" fill="#c92424"/><circle cx="75.5" cy="27.5" r="0.9" fill="#090909"/><circle cx="75.9" cy="27" r="0.4" fill="#fff"/>
+          <path d="M79 27.5 Q92 28 102 32.5 Q90 30 79 29.8 Z" fill="#181a18"/>
+          <g class="bird-wing">
+            <path d="M38 38 Q42 10 65 14 Q61 27 54 38 Z" fill="url(#beGreen)"/>
+            <path d="M42 34 Q46 18 60 19 Q57 27 52 34 Z" fill="#d97b34" opacity="0.7"/>
+          </g>
+        </g>
+      </svg>`
+    },
+    {
+      id: "flamingo",
+      label: "Flamingo",
+      name: "Greater Flamingo",
+      svg: `<svg viewBox="0 0 124 78" width="76" height="48">
+        <defs>
+          <linearGradient id="flPink" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffd9e3"/><stop offset="100%" stop-color="#f28ca8"/></linearGradient>
+        </defs>
+        <g class="bird-body">
+          <!-- Long Trailing Pink Legs -->
+          <line x1="6" y1="45" x2="36" y2="41" stroke="#e86d8f" stroke-width="1.6"/>
+          <line x1="9" y1="48" x2="36" y2="43" stroke="#d4597b" stroke-width="1.4"/>
+          <path class="bird-wing-far" d="M46 37 Q57 12 73 17 Q66 29 56 37 Z" fill="#e84f76" opacity="0.85"/>
+          <!-- Body & Graceful Extended Neck -->
+          <path d="M32 41 Q47 48 64 41 Q67 35 60 34 Q45 36 32 41 Z" fill="url(#flPink)"/>
+          <path d="M62 37 Q76 34 88 28 Q94 25 97 27 Q92 31 86 33 Q74 38 62 40 Z" fill="url(#flPink)"/>
+          <circle cx="96" cy="27.5" r="4.2" fill="#ffd9e3"/>
+          <circle cx="97.2" cy="26.8" r="1.1" fill="#1a1a1a"/>
+          <!-- Hooked Pink & Black Bill -->
+          <path d="M99 26.5 Q107 26.5 109 32.5 Q104 31 99 29.5 Z" fill="#f598b0"/>
+          <path d="M105 28.5 Q108.5 29.5 109 32.5 Q106 31.5 104 30 Z" fill="#171717"/>
+          <g class="bird-wing">
+            <path d="M35 39 Q41 8 64 13 Q59 27 52 39 Z" fill="#f5426c"/>
+            <path d="M36 35 L42 15 L48 14 L41 36 Z" fill="#181818"/>
+          </g>
+        </g>
+      </svg>`
+    },
+    {
+      id: "flycatcher",
+      label: "Flycatcher",
+      name: "African Paradise Flycatcher",
+      svg: `<svg viewBox="0 0 124 76" width="76" height="47">
+        <g class="bird-body">
+          <path class="bird-wing-far" d="M54 35 Q64 13 77 18 Q70 28 62 35 Z" fill="#9c3c16" opacity="0.85"/>
+          <!-- Dramatic Streaming Ribbon Tail -->
+          <path d="M4 46 Q22 39 42 40 Q24 44 6 50 Z" fill="#d95e26"/>
+          <path d="M10 41 Q26 37 43 39 Q28 42 12 44 Z" fill="#c24d1b"/>
+          <!-- Rufous Back & Ash-Grey Breast -->
+          <path d="M41 38 Q56 49 74 40 Q76 34 69 33 Q55 36 41 38 Z" fill="#6b747d"/>
+          <path d="M41 38 Q55 30 69 34 L65 40 Q52 39 41 38 Z" fill="#cf5723"/>
+          <!-- Glossy Blue-Black Crested Head -->
+          <path d="M65 34 Q67 21 78 21 Q85 22 85 31 Q79 37 70 36 Z" fill="#151c26"/>
+          <path d="M67 24 Q62 17 59 19 Q64 23 66 26 Z" fill="#151c26"/>
+          <!-- Blue Eye-ring & Bill -->
+          <circle cx="79.5" cy="26.5" r="2.1" fill="#3298e6"/><circle cx="79.5" cy="26.5" r="1.2" fill="#090b0d"/><circle cx="79.9" cy="26.1" r="0.4" fill="#fff"/>
+          <polygon points="84,26 95,28 84,29.5" fill="#2c7ec4"/>
+          <g class="bird-wing">
+            <path d="M43 37 Q48 10 70 14 Q66 26 59 37 Z" fill="#d95e26"/>
+            <path d="M45 35 L50 14 M49 35 L56 14" stroke="#7d2c0c" stroke-width="0.9" opacity="0.6"/>
+          </g>
+        </g>
+      </svg>`
+    }
+  ];
+
   const cursorBird = $("cursorBird");
-  let birdEnabled = localStorage.getItem("pv_bird") !== "off";
-  function updateBirdToggleUI() {
-    $("birdToggleBtn").classList.toggle("is-active", birdEnabled);
-    $("birdToggleLabel").textContent = birdEnabled ? "Bird: On" : "Bird: Off";
-    if (!birdEnabled && cursorBird) cursorBird.classList.remove("is-visible");
+  let birdChoice = localStorage.getItem("pv_bird_choice") || "kingfisher";
+
+  function applyCursorBird() {
+    const found = CURSOR_BIRDS.find((b) => b.id === birdChoice);
+    if (found && cursorBird) {
+      cursorBird.innerHTML = found.svg;
+      $("birdToggleBtn").classList.add("is-active");
+      $("birdToggleLabel").textContent = `Bird: ${found.label}`;
+    } else {
+      if (cursorBird) { cursorBird.innerHTML = ""; cursorBird.classList.remove("is-visible"); }
+      $("birdToggleBtn").classList.remove("is-active");
+      $("birdToggleLabel").textContent = "Bird: Off";
+    }
   }
-  updateBirdToggleUI();
+  applyCursorBird();
+
   $("birdToggleBtn").addEventListener("click", () => {
-    birdEnabled = !birdEnabled;
-    localStorage.setItem("pv_bird", birdEnabled ? "on" : "off");
-    updateBirdToggleUI();
+    const order = [...CURSOR_BIRDS.map((b) => b.id), "off"];
+    const nextIdx = (order.indexOf(birdChoice) + 1) % order.length;
+    birdChoice = order[nextIdx];
+    localStorage.setItem("pv_bird_choice", birdChoice);
+    applyCursorBird();
+    const found = CURSOR_BIRDS.find((b) => b.id === birdChoice);
+    showToast(found ? `Now flying: ${found.name}` : "Cursor bird hidden");
   });
 
   if (cursorBird && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
     let tx = -100, ty = -100, bx = -100, by = -100, facing = 1, active = false;
     window.addEventListener("pointermove", (e) => {
-      tx = e.clientX - 24;
-      ty = e.clientY - 28;
+      tx = e.clientX - 30;
+      ty = e.clientY - 34;
       if (!active) { bx = tx; by = ty; active = true; }
     }, { passive: true });
     document.addEventListener("mouseleave", () => cursorBird.classList.remove("is-visible"));
 
     function animateBird() {
       const modalOpen = !$("lightbox").hidden || !$("wallModal").hidden || !$("badgesModal").hidden;
-      if (birdEnabled && active && !modalOpen) {
+      if (birdChoice !== "off" && active && !modalOpen) {
         const dx = tx - bx;
         const dy = ty - by;
         bx += dx * 0.1;

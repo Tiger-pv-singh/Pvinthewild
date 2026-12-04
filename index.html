@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <!-- Scroll Progress Bar -->
@@ -442,8 +442,8 @@
         <button class="footer-link" data-view="series">Series</button>
         <button class="footer-link" data-view="games">Wild Games</button>
         <button class="footer-link" data-view="about">About Me</button>
-        <button class="icon-pill" id="birdToggleBtn" title="Toggle Cursor Bird" aria-label="Toggle cursor bird">
-          <span id="birdToggleLabel">Bird: On</span>
+        <button class="icon-pill" id="birdToggleBtn" title="Switch or toggle cursor bird companion" aria-label="Switch cursor bird">
+          <span id="birdToggleLabel">Bird: Kingfisher</span>
         </button>
         <button class="icon-pill" id="ambientBtn" title="Toggle Ambient Field Audio" aria-label="Toggle ambient sound">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -536,90 +536,12 @@
   <!-- Back to Top Button -->
   <button class="back-to-top" id="backToTopBtn" title="Back to top" hidden>&#8593;</button>
 
-  <!-- Realistic Grey-headed Kingfisher Cursor Companion -->
-  <div class="cursor-bird" id="cursorBird" aria-hidden="true">
-    <svg viewBox="0 0 110 76" width="68" height="47">
-      <defs>
-        <linearGradient id="kfWingTop" x1="10%" y1="0%" x2="90%" y2="100%">
-          <stop offset="0%" stop-color="#4fd2ff" />
-          <stop offset="45%" stop-color="#197ae0" />
-          <stop offset="82%" stop-color="#0f3e8c" />
-          <stop offset="100%" stop-color="#11161d" />
-        </linearGradient>
-        <linearGradient id="kfWingFar" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#228ce6" />
-          <stop offset="100%" stop-color="#0b2754" />
-        </linearGradient>
-        <radialGradient id="kfBelly" cx="55%" cy="45%" r="60%">
-          <stop offset="0%" stop-color="#f08c42" />
-          <stop offset="65%" stop-color="#c9571e" />
-          <stop offset="100%" stop-color="#8c320d" />
-        </radialGradient>
-        <linearGradient id="kfHead" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#e3e7ea" />
-          <stop offset="60%" stop-color="#b8c1c7" />
-          <stop offset="100%" stop-color="#879299" />
-        </linearGradient>
-        <linearGradient id="kfBill" x1="0%" y1="0%" x2="100%" y2="50%">
-          <stop offset="0%" stop-color="#ff5b3b" />
-          <stop offset="65%" stop-color="#d93218" />
-          <stop offset="100%" stop-color="#8f1c0b" />
-        </linearGradient>
-      </defs>
-      <g class="bird-body">
-        <!-- Far Wing (depth) -->
-        <path class="bird-wing-far" d="M46 34 Q55 12 71 17 Q65 28 56 35 Z" fill="url(#kfWingFar)" opacity="0.88" />
-
-        <!-- Electric Turquoise-Blue Tail with Feather Barbs -->
-        <path d="M12 43 L34 38 L36 43 L14 48 Z" fill="#1b82e0" />
-        <path d="M15 47 L35 41 L35 45 L18 51 Z" fill="#10529e" />
-        <line x1="16" y1="45" x2="34" y2="40" stroke="#5ed7ff" stroke-width="0.6" opacity="0.6" />
-
-        <!-- Rump Cyan Flash -->
-        <path d="M27 38 Q36 33 43 36 L39 41 Q31 41 27 38 Z" fill="#3bc9ff" opacity="0.85" />
-
-        <!-- Slate-Black Mantle & Scapulars -->
-        <path d="M33 37 Q48 29 63 34 L59 42 Q45 41 33 39 Z" fill="#15191f" />
-
-        <!-- Rufous-Chestnut Belly & Flanks -->
-        <path d="M34 39 Q49 54 68 43 Q71 37 64 34 Q50 38 34 39 Z" fill="url(#kfBelly)" />
-
-        <!-- Pale Grey Head, Crown & Nape -->
-        <path d="M58 34 Q60 20 73 21 Q82 22 81 32 Q75 39 64 38 Z" fill="url(#kfHead)" />
-        <!-- Subtle Crown Feather Streaks -->
-        <path d="M64 24 Q70 22 76 24 M63 27 Q68 25 73 27" stroke="#7d8890" stroke-width="0.7" fill="none" opacity="0.65" />
-
-        <!-- Crisp White Throat & Chin -->
-        <path d="M64 36 Q73 39 79 34 Q75 31 67 33 Z" fill="#f5f8fa" />
-
-        <!-- Dark Lore Stripe + Glossy Eye with Iris & Catchlight -->
-        <path d="M74 28 L81 28.5 L75 30.5 Z" fill="#1c2228" opacity="0.75" />
-        <circle cx="74.5" cy="27.8" r="2.2" fill="#231c18" />
-        <circle cx="74.5" cy="27.8" r="1.4" fill="#090b0d" />
-        <circle cx="75.1" cy="27.1" r="0.65" fill="#ffffff" />
-
-        <!-- Coral-Red Kingfisher Dagger Bill with Specular Ridge -->
-        <polygon points="80,26.5 106,30 80,32.8" fill="url(#kfBill)" />
-        <line x1="81" y1="27.6" x2="103" y2="30" stroke="#ff9982" stroke-width="0.7" opacity="0.8" />
-        <line x1="80" y1="29.8" x2="105" y2="30" stroke="#6e1307" stroke-width="0.75" />
-        <ellipse cx="83" cy="28.3" rx="1.1" ry="0.45" fill="#6e1307" />
-
-        <!-- Near Layered Cobalt-Blue Flapping Wing -->
-        <g class="bird-wing">
-          <path d="M36 37 Q39 8 63 11 Q60 23 53 36 Z" fill="url(#kfWingTop)" />
-          <!-- Bright Cyan Secondary Coverts -->
-          <path d="M40 34 Q44 16 58 18 Q55 27 50 35 Z" fill="#46c6ff" opacity="0.65" />
-          <!-- Individual Primary & Secondary Feather Slots -->
-          <path d="M38 35 L43 13 M42 35 L49 12 M46 35 L54 12 M50 35 L59 13" stroke="#0c2345" stroke-width="0.9" opacity="0.6" />
-          <path d="M37 36 Q47 26 56 26" stroke="#8ae6ff" stroke-width="0.7" fill="none" opacity="0.5" />
-        </g>
-      </g>
-    </svg>
-  </div>
+  <!-- Realistic Species Cursor Companion (Populated dynamically by app.js) -->
+  <div class="cursor-bird" id="cursorBird" aria-hidden="true"></div>
 
   <div class="toast" id="toast" hidden></div>
-  <script src="data/photos.js?v=13"></script>
-  <script src="data/exif.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="data/photos.js?v=14"></script>
+  <script src="data/exif.js?v=14"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>
