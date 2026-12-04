@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <!-- Scroll Progress Bar -->
@@ -536,22 +536,55 @@
   <!-- Back to Top Button -->
   <button class="back-to-top" id="backToTopBtn" title="Back to top" hidden>&#8593;</button>
 
-  <!-- Cursor Bird Companion -->
+  <!-- Grey-headed Kingfisher Cursor Companion -->
   <div class="cursor-bird" id="cursorBird" aria-hidden="true">
-    <svg viewBox="0 0 64 48" width="38" height="28">
+    <svg viewBox="0 0 80 56" width="54" height="38">
+      <defs>
+        <linearGradient id="kfWing" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#3aa4ff" />
+          <stop offset="65%" stop-color="#1766c2" />
+          <stop offset="100%" stop-color="#141a24" />
+        </linearGradient>
+        <linearGradient id="kfBelly" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#e87a35" />
+          <stop offset="100%" stop-color="#b84b18" />
+        </linearGradient>
+        <linearGradient id="kfHead" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#dfe4e7" />
+          <stop offset="100%" stop-color="#9ca6ab" />
+        </linearGradient>
+      </defs>
       <g class="bird-body">
-        <path d="M8 28 Q22 22 36 25 Q48 26 56 21 Q50 28 42 30 Q26 34 8 28 Z" fill="#ff7426" />
-        <circle cx="47" cy="23" r="4" fill="#f7f3ec" />
-        <polygon points="51,22 59,24 51,26" fill="#f5a623" />
-        <circle cx="48.5" cy="22.5" r="1" fill="#0c120e" />
-        <path class="bird-wing" d="M22 26 Q28 6 42 12 Q34 22 30 26 Z" fill="#ff9654" />
+        <!-- Electric Blue Tail -->
+        <path d="M8 31 L24 28 L25 32 L10 36 Z" fill="#1b73d1" />
+        <path d="M10 34 L24 31 L24 34 L12 37 Z" fill="#134e94" />
+        <!-- Back & Mantle -->
+        <path d="M22 27 Q35 22 48 25 L45 31 Q33 30 22 29 Z" fill="#191d22" />
+        <!-- Chestnut-Orange Belly & Breast -->
+        <path d="M23 29 Q35 39 51 32 Q53 28 49 26 Q37 28 23 29 Z" fill="url(#kfBelly)" />
+        <!-- Pale Grey Head & Neck -->
+        <path d="M44 25 Q47 16 56 17 Q62 18 61 25 Q56 29 48 28 Z" fill="url(#kfHead)" />
+        <!-- White Throat Patch -->
+        <path d="M49 26 Q55 28 59 25 Q55 24 50 25 Z" fill="#f2f5f7" />
+        <!-- Coral-Red Kingfisher Dagger Bill -->
+        <polygon points="60,20 77,22.5 60,24.5" fill="#e84225" />
+        <line x1="60" y1="22.3" x2="76" y2="22.5" stroke="#9e2310" stroke-width="0.7" />
+        <!-- Dark Eye & Lore -->
+        <circle cx="56.5" cy="20.8" r="1.4" fill="#0d1115" />
+        <circle cx="56.9" cy="20.4" r="0.45" fill="#ffffff" />
+        <!-- Layered Cobalt-Blue Flapping Wing -->
+        <g class="bird-wing">
+          <path d="M26 27 Q31 5 47 9 Q43 20 38 27 Z" fill="url(#kfWing)" />
+          <path d="M28 25 Q33 11 43 13 Q40 21 36 25 Z" fill="#4cb5ff" opacity="0.55" />
+          <path d="M26 27 L31 12 M30 27 L36 11 M34 27 L41 11" stroke="#0f2b52" stroke-width="0.8" opacity="0.55" />
+        </g>
       </g>
     </svg>
   </div>
 
   <div class="toast" id="toast" hidden></div>
-  <script src="data/photos.js?v=11"></script>
-  <script src="data/exif.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="data/photos.js?v=12"></script>
+  <script src="data/exif.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

@@ -742,15 +742,22 @@ a { color: inherit; text-decoration: none; }
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
   transition: opacity 0.25s ease;
 }
-.cursor-bird.is-visible { opacity: 0.92; }
+.cursor-bird.is-visible { opacity: 0.96; }
+.cursor-bird .bird-body {
+  animation: birdBob 0.36s ease-in-out infinite alternate;
+}
 .cursor-bird .bird-wing {
   transform-box: fill-box;
-  transform-origin: bottom center;
-  animation: birdFlap 0.42s ease-in-out infinite alternate;
+  transform-origin: 40% 95%;
+  animation: birdFlap 0.36s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+@keyframes birdBob {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-2.5px); }
 }
 @keyframes birdFlap {
-  0% { transform: scaleY(1) rotate(0deg); }
-  100% { transform: scaleY(-0.55) rotate(10deg); }
+  0% { transform: scaleY(1) skewX(-4deg); }
+  100% { transform: scaleY(-0.62) skewX(8deg); }
 }
 @media (hover: none), (pointer: coarse) {
   .cursor-bird { display: none !important; }
