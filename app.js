@@ -144,26 +144,39 @@
       id: "osprey",
       label: "Osprey",
       name: "Western Osprey",
-      svg: `<svg viewBox="0 0 116 78" width="74" height="50">
+      svg: `<svg viewBox="0 0 132 84" width="82" height="52">
         <defs>
-          <linearGradient id="ospWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4e3b2e"/><stop offset="70%" stop-color="#2e221a"/><stop offset="100%" stop-color="#17120e"/></linearGradient>
-          <linearGradient id="ospBelly" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fcfaf5"/><stop offset="100%" stop-color="#d8d2c7"/></linearGradient>
+          <linearGradient id="ospWing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5c4637"/><stop offset="60%" stop-color="#33251c"/><stop offset="100%" stop-color="#17110d"/></linearGradient>
+          <linearGradient id="ospBelly" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#ded8cd"/></linearGradient>
         </defs>
         <g class="bird-body">
-          <path class="bird-wing-far" d="M48 36 Q64 8 88 18 Q77 30 60 37 Z" fill="#2c2119" opacity="0.88"/>
-          <path d="M10 42 L34 38 L35 45 L12 49 Z" fill="#3a2c22"/>
-          <path d="M14 45 L33 41" stroke="#c9bfb2" stroke-width="1" stroke-dasharray="3 2"/>
-          <path d="M32 39 Q50 52 72 41 Q74 35 66 33 Q48 36 32 39 Z" fill="url(#ospBelly)"/>
-          <path d="M55 37 Q62 39 67 36" stroke="#7d6452" stroke-width="1.4" stroke-dasharray="2 2" fill="none"/>
-          <path d="M62 34 Q64 21 75 21 Q83 22 83 31 Q77 37 67 36 Z" fill="#f7f4ed"/>
-          <path d="M63 29 L82 28 L77 33 L64 33 Z" fill="#291f18"/>
-          <circle cx="77" cy="26.8" r="2" fill="#f5b82e"/><circle cx="77" cy="26.8" r="1.1" fill="#0d0d0d"/><circle cx="77.5" cy="26.3" r="0.45" fill="#fff"/>
-          <path d="M82 25.5 Q91 25.5 92 31.5 Q88 29.5 82 29.5 Z" fill="#1d2228"/>
-          <path d="M82 25.5 Q85 25.5 86 27.5 L82 27.5 Z" fill="#6b7f91"/>
+          <!-- Far Swept Osprey Wing -->
+          <path class="bird-wing-far" d="M56 38 Q70 10 96 14 L106 18 L92 22 Q78 26 65 39 Z" fill="#2e2119" opacity="0.88"/>
+          <!-- Barred Raptor Tail -->
+          <path d="M12 43 L38 39 L39 46 L14 50 Z" fill="#47362b"/>
+          <path d="M18 42 L20 49 M24 41 L26 48 M30 40 L32 47" stroke="#d8cfc2" stroke-width="1.4" opacity="0.7"/>
+          <!-- Tucked Osprey Talons -->
+          <path d="M36 45 L44 47 L42 49" stroke="#9ea8ad" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <!-- White Underparts + Speckled Breast Necklace -->
+          <path d="M36 40 Q56 54 78 42 Q81 36 73 34 Q54 37 36 40 Z" fill="url(#ospBelly)"/>
+          <path d="M62 39 Q69 41 74 37" stroke="#6b5241" stroke-width="1.6" stroke-dasharray="2 2" fill="none"/>
+          <!-- Dark Chocolate-Brown Back -->
+          <path d="M37 39 Q55 30 74 35 L70 40 Q54 39 37 39 Z" fill="#3a2a20"/>
+          <!-- Snow-White Head + Bold Dark Eye-Stripe Mask -->
+          <path d="M70 35 Q72 21 84 21 Q93 22 93 31 Q86 38 75 37 Z" fill="#fcfaf5"/>
+          <path d="M70 31 L92 28 L87 34 L71 34 Z" fill="#261b14"/>
+          <!-- Bright Golden-Amber Eye -->
+          <circle cx="86.5" cy="26.8" r="2.1" fill="#f7b928"/><circle cx="86.5" cy="26.8" r="1.1" fill="#0d0d0d"/><circle cx="87" cy="26.3" r="0.45" fill="#fff"/>
+          <!-- Blue-Grey Cere + Steely Hooked Raptor Beak -->
+          <path d="M92 25.5 Q96 25.5 96.5 28 L92 28 Z" fill="#6b8094"/>
+          <path d="M95 25.5 Q103 25.5 104 32.5 Q100 29.5 92 29.5 Z" fill="#181b20"/>
+          <!-- Signature M-Bent Osprey Wing with Fingered Primary Tips -->
           <g class="bird-wing">
-            <path d="M34 38 Q42 5 74 13 Q66 28 54 38 Z" fill="url(#ospWing)"/>
-            <path d="M38 35 L46 12 M44 35 L54 12 M50 35 L62 13" stroke="#140f0b" stroke-width="1" opacity="0.65"/>
-            <path d="M40 35 Q51 24 63 24" stroke="#8c7767" stroke-width="0.9" fill="none" opacity="0.5"/>
+            <path d="M38 39 Q46 11 72 8 L96 15 L91 18 L95 20 L88 22 L91 25 L82 26 Q72 32 58 40 Z" fill="url(#ospWing)"/>
+            <!-- Pale Underwing Covert Sheen & Dark Carpal Patch -->
+            <path d="M44 37 Q54 22 72 20 Q67 30 56 38 Z" fill="#755c4a" opacity="0.55"/>
+            <ellipse cx="69" cy="21" rx="4" ry="2.2" fill="#1c140f" opacity="0.8"/>
+            <path d="M44 36 L52 14 M51 36 L60 12 M58 36 L69 11" stroke="#1a120d" stroke-width="1" opacity="0.6"/>
           </g>
         </g>
       </svg>`
