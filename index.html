@@ -31,8 +31,8 @@
   <meta name="twitter:image" content="https://tiger-pv-singh.github.io/Pvinthewild/og-banner.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
   <!-- Scroll Progress Bar -->
@@ -77,6 +77,7 @@
     <section class="hero" id="heroSection">
       <div class="hero-backdrop">
         <img id="heroImg" src="" alt="Featured Wildlife Frame" />
+        <canvas id="heroShader" class="hero-shader" aria-hidden="true"></canvas>
         <div class="hero-scrim"></div>
       </div>
 
@@ -393,9 +394,44 @@
     <section class="about-hero">
       <div class="about-grid">
         <div class="about-visual">
-          <div class="about-photo-frame">
-            <img id="aboutFeatureImg" src="" alt="PV In The Wild Field Portrait" />
+          <div class="about-photo-frame liquid-portrait" id="liquidPortrait" aria-label="Interactive portrait of Paramveer Singh — move cursor or drag to reveal">
+            <!-- Base moody muted/desaturated/softly blurred portrait -->
+            <img class="lp-base" src="about-portrait.jpg" alt="Paramveer Singh" width="960" height="1200" decoding="async" />
+
+            <!-- SVG Gooey Metaball Mask Reveal Layer -->
+            <svg class="lp-svg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <filter id="gooeyFilter" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur" />
+                  <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -11" result="goo" />
+                </filter>
+                <mask id="liquidRevealMask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="500">
+                  <rect width="400" height="500" fill="black" />
+                  <g filter="url(#gooeyFilter)" fill="white">
+                    <circle class="lp-blob" cx="200" cy="185" r="56" />
+                    <circle class="lp-blob" cx="200" cy="185" r="46" />
+                    <circle class="lp-blob" cx="200" cy="185" r="40" />
+                    <circle class="lp-blob" cx="200" cy="185" r="34" />
+                    <circle class="lp-blob" cx="200" cy="185" r="29" />
+                    <circle class="lp-blob" cx="200" cy="185" r="24" />
+                    <circle class="lp-blob" cx="200" cy="185" r="19" />
+                  </g>
+                </mask>
+              </defs>
+              <image class="lp-reveal" href="about-portrait.jpg" x="0" y="0" width="400" height="500" preserveAspectRatio="xMidYMid slice" mask="url(#liquidRevealMask)" />
+            </svg>
+
+            <!-- Minimal tracking reticle on head blob -->
+            <div class="lp-reticle" id="lpReticle" aria-hidden="true"></div>
+
+            <!-- Viewfinder corner brackets -->
+            <span class="lp-bracket lp-tl" aria-hidden="true"></span>
+            <span class="lp-bracket lp-tr" aria-hidden="true"></span>
+            <span class="lp-bracket lp-bl" aria-hidden="true"></span>
+            <span class="lp-bracket lp-br" aria-hidden="true"></span>
+
             <div class="about-photo-badge">@pvinthewild</div>
+            <div class="lp-hint" aria-hidden="true">Move or hold to reveal</div>
           </div>
           <div class="about-mini-strip" id="aboutMiniStrip"></div>
         </div>
@@ -580,8 +616,14 @@
     </div>
   </div>
 
-  <!-- Back to Top Button -->
-  <button class="back-to-top" id="backToTopBtn" title="Back to top" hidden>&#8593;</button>
+  <!-- Back to Top Progress Ring Button -->
+  <button class="back-to-top" id="backToTopBtn" title="Back to top" aria-label="Back to top" hidden>
+    <svg class="scroll-ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="scroll-ring-track" cx="24" cy="24" r="21" />
+      <circle class="scroll-ring-fill" id="scrollRingFill" cx="24" cy="24" r="21" />
+    </svg>
+    <span class="btt-arrow" aria-hidden="true">&#8593;</span>
+  </button>
 
   <!-- Floating Bird Switcher (Desktop) -->
   <button class="bird-switcher-pill" id="birdToggleBtn" title="Click to switch species bird or turn off" aria-label="Switch cursor bird">
@@ -593,8 +635,8 @@
   <div class="cursor-bird" id="cursorBird" aria-hidden="true"></div>
 
   <div class="toast" id="toast" hidden></div>
-  <script src="data/photos.js?v=16"></script>
-  <script src="data/exif.js?v=16"></script>
-  <script src="app.js?v=16"></script>
+  <script src="data/photos.js?v=19"></script>
+  <script src="data/exif.js?v=19"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>

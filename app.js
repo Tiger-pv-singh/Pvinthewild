@@ -345,18 +345,299 @@
     requestAnimationFrame(animateBird);
   }
 
-  // Scroll Progress + Hero Parallax + Back to Top + Reveal Observer
-  window.addEventListener("scroll", () => {
+  // Scroll Progress Hairline + Progress Ring + Hero Parallax + Back to Top
+  const scrollRingCircumference = 2 * Math.PI * 21; // ~131.95
+  const scrollProgressEl = $("scrollProgress");
+  const scrollRingFill = $("scrollRingFill");
+  const backToTopBtn = $("backToTopBtn");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function updateScrollUI() {
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-    $("scrollProgress").style.width = `${pct}%`;
-    $("backToTopBtn").hidden = window.scrollY < 450;
-    const heroImg = $("heroImg");
-    if (heroImg && window.scrollY < window.innerHeight) {
-      heroImg.style.transform = `translate3d(0, ${Math.round(window.scrollY * 0.18)}px, 0) scale(1.05)`;
+    const ratio = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+    if (scrollProgressEl) scrollProgressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    if (scrollRingFill) scrollRingFill.style.strokeDashoffset = (scrollRingCircumference * (1 - ratio)).toFixed(2);
+    if (backToTopBtn) backToTopBtn.hidden = window.scrollY < 420;
+    if (!prefersReducedMotion && window.scrollY < window.innerHeight * 1.1) {
+      const py = Math.round(window.scrollY * 0.16);
+      const heroImg = $("heroImg");
+      const heroShader = $("heroShader");
+      if (heroImg) heroImg.style.transform = `translate3d(0, ${py}px, 0) scale(1.05)`;
+      if (heroShader) heroShader.style.transform = `translate3d(0, ${Math.round(py * 0.6)}px, 0)`;
     }
-  }, { passive: true });
-  $("backToTopBtn").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  }
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+  updateScrollUI();
+  backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  // Native WebGL Hero Fragment Shader (Aurora + Soft Contour Lines + Interactive Cursor Glow)
+  function initHeroShader() {
+    const canvas = $("heroShader");
+    const heroSection = $("heroSection");
+    if (!canvas || !heroSection) return;
+
+    const cores = navigator.hardwareConcurrency || 4;
+    const mem = navigator.deviceMemory || 4;
+    if (prefersReducedMotion || cores <= 2 || mem <= 2) {
+      canvas.style.display = "none";
+      return;
+    }
+
+    const gl = canvas.getContext("webgl", { alpha: true, antialias: false, powerPreference: "low-power" })
+            || canvas.getContext("experimental-webgl", { alpha: true, antialias: false });
+    if (!gl) { canvas.style.display = "none"; return; }
+
+    const vertSrc = `
+      attribute vec2 a_pos;
+      void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+    `;
+    const fragSrc = `
+      precision mediump float;
+      uniform vec2 u_res;
+      uniform float u_time;
+      uniform vec2 u_mouse;
+
+      float wave(vec2 p, float t) {
+        return sin(p.x * 2.2 + t * 0.45) * 0.35
+             + sin(p.y * 3.1 - t * 0.32 + p.x * 1.4) * 0.28
+             + cos((p.x + p.y) * 1.9 + t * 0.25) * 0.22;
+      }
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / u_res;
+        vec2 p = (uv - 0.5) * vec2(u_res.x / max(u_res.y, 1.0), 1.0);
+        float t = u_time;
+
+        float n = wave(p * 1.6, t);
+        float n2 = wave(p * 2.8 + vec2(n * 0.65, -n * 0.5), t * 0.7);
+
+        // Soft topographic contour lines
+        float contour = abs(fract((n2 + n * 0.5) * 3.4) - 0.5);
+        float lines = smoothstep(0.06, 0.0, contour) * 0.22;
+
+        // Flowing atmospheric sunset-orange aurora
+        float aurora = smoothstep(-0.35, 0.9, n + (1.0 - uv.y) * 0.55) * 0.36;
+
+        // Gentle interactive cursor glow
+        vec2 m = (u_mouse - 0.5) * vec2(u_res.x / max(u_res.y, 1.0), 1.0);
+        float d = length(p - m);
+        float cursorGlow = exp(-d * d * 5.2) * 0.38;
+
+        vec3 accent = vec3(1.0, 0.455, 0.149); // #ff7426
+        vec3 warm = vec3(1.0, 0.66, 0.36);
+        vec3 col = accent * (aurora * 0.65 + lines * 0.9) + warm * (cursorGlow * 0.85);
+        float alpha = clamp(aurora * 0.5 + lines * 0.55 + cursorGlow * 0.6, 0.0, 0.68);
+        gl_FragColor = vec4(col, alpha);
+      }
+    `;
+
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { gl.deleteShader(sh); return null; }
+      return sh;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, vertSrc);
+    const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+    if (!vs || !fs) { canvas.style.display = "none"; return; }
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { canvas.style.display = "none"; return; }
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, "a_pos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    const uRes = gl.getUniformLocation(prog, "u_res");
+    const uTime = gl.getUniformLocation(prog, "u_time");
+    const uMouse = gl.getUniformLocation(prog, "u_mouse");
+
+    let targetMx = 0.32, targetMy = 0.62, mx = 0.32, my = 0.62;
+    let rafId = null;
+    let inView = true;
+    const startTime = performance.now();
+
+    function resize() {
+      const isMobile = window.innerWidth <= 768;
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.25);
+      const w = Math.max(1, Math.floor(heroSection.clientWidth * dpr));
+      const h = Math.max(1, Math.floor(heroSection.clientHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+      }
+    }
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    heroSection.addEventListener("pointermove", (e) => {
+      const r = heroSection.getBoundingClientRect();
+      targetMx = (e.clientX - r.left) / Math.max(r.width, 1);
+      targetMy = 1.0 - (e.clientY - r.top) / Math.max(r.height, 1);
+    }, { passive: true });
+
+    function draw(now) {
+      if (!inView || document.hidden || state.view !== "galleries") { rafId = null; return; }
+      mx += (targetMx - mx) * 0.06;
+      my += (targetMy - my) * 0.06;
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, (now - startTime) * 0.001);
+      gl.uniform2f(uMouse, mx, my);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      rafId = requestAnimationFrame(draw);
+    }
+
+    function startLoop() {
+      if (!rafId && inView && !document.hidden && state.view === "galleries") {
+        rafId = requestAnimationFrame(draw);
+      }
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+      if (inView) startLoop();
+    }, { threshold: 0.01 });
+    io.observe(heroSection);
+    document.addEventListener("visibilitychange", startLoop);
+    window.__startHeroShader = startLoop;
+    startLoop();
+  }
+
+  // Lando Norris–style Gooey Liquid Metaball Cursor-Reveal Portrait
+  function initLiquidPortrait() {
+    const container = $("liquidPortrait");
+    if (!container || prefersReducedMotion) return;
+    const blobs = Array.from(container.querySelectorAll(".lp-blob"));
+    const reticle = $("lpReticle");
+    if (!blobs.length) return;
+
+    const baseRadii = [56, 46, 40, 34, 29, 24, 19];
+    const pts = blobs.map(() => ({ x: 200, y: 175, vx: 0, vy: 0 }));
+    let targetX = 200, targetY = 175;
+    let pointerInside = false;
+    let holding = false;
+    let scalePool = 1.0;
+    let inView = false;
+    let rafId = null;
+
+    function toSvgCoords(e) {
+      const r = container.getBoundingClientRect();
+      const sx = ((e.clientX - r.left) / Math.max(r.width, 1)) * 400;
+      const sy = ((e.clientY - r.top) / Math.max(r.height, 1)) * 500;
+      return { x: sx, y: sy };
+    }
+
+    container.addEventListener("pointerenter", (e) => {
+      pointerInside = true;
+      container.classList.add("is-active");
+      const c = toSvgCoords(e);
+      targetX = c.x; targetY = c.y;
+      startLoop();
+    });
+    container.addEventListener("pointermove", (e) => {
+      pointerInside = true;
+      container.classList.add("is-active");
+      const c = toSvgCoords(e);
+      targetX = c.x; targetY = c.y;
+      startLoop();
+    }, { passive: true });
+    container.addEventListener("pointerdown", (e) => {
+      holding = true;
+      pointerInside = true;
+      container.classList.add("is-active", "is-holding");
+      const c = toSvgCoords(e);
+      targetX = c.x; targetY = c.y;
+      startLoop();
+    });
+    const release = () => {
+      holding = false;
+      container.classList.remove("is-holding");
+    };
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    container.addEventListener("pointerleave", () => {
+      pointerInside = false;
+      holding = false;
+      container.classList.remove("is-active", "is-holding");
+    });
+
+    function tick(now) {
+      if (!inView || document.hidden || state.view !== "about") { rafId = null; return; }
+      const t = now * 0.001;
+
+      // Subtle breathing wobble when idle around face center
+      if (!pointerInside) {
+        targetX = 200 + Math.sin(t * 0.9) * 34 + Math.cos(t * 1.45) * 14;
+        targetY = 180 + Math.cos(t * 0.72) * 26 + Math.sin(t * 1.3) * 10;
+      }
+
+      const desiredScale = holding ? 1.55 : (pointerInside ? 1.08 : 0.96 + Math.sin(t * 1.8) * 0.06);
+      scalePool += (desiredScale - scalePool) * 0.14;
+
+      // Chained spring physics across all 7 metaball circles
+      for (let i = 0; i < pts.length; i++) {
+        const goalX = i === 0 ? targetX : pts[i - 1].x;
+        const goalY = i === 0 ? targetY : pts[i - 1].y;
+        const stiffness = i === 0 ? 0.22 : Math.max(0.14, 0.28 - i * 0.018);
+        const damping = 0.68;
+        pts[i].vx = (pts[i].vx + (goalX - pts[i].x) * stiffness) * damping;
+        pts[i].vy = (pts[i].vy + (goalY - pts[i].y) * stiffness) * damping;
+        pts[i].x += pts[i].vx;
+        pts[i].y += pts[i].vy;
+
+        blobs[i].setAttribute("cx", pts[i].x.toFixed(1));
+        blobs[i].setAttribute("cy", pts[i].y.toFixed(1));
+        blobs[i].setAttribute("r", (baseRadii[i] * scalePool).toFixed(1));
+      }
+
+      // Sync minimal tracking reticle to head blob
+      if (reticle) {
+        const rx = (pts[0].x / 400) * 100;
+        const ry = (pts[0].y / 500) * 100;
+        reticle.style.left = `${rx.toFixed(2)}%`;
+        reticle.style.top = `${ry.toFixed(2)}%`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startLoop() {
+      if (!rafId && inView && !document.hidden && state.view === "about") {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      inView = entries[0].isIntersecting;
+      if (inView) startLoop();
+    }, { threshold: 0.02 });
+    io.observe(container);
+    document.addEventListener("visibilitychange", startLoop);
+    window.__startLiquidPortrait = startLoop;
+  }
+
+  // Cursor-tracking spotlight glow on cards (desktop fine pointer)
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener("pointermove", (e) => {
+      const card = e.target.closest(".photo-card, .project-card, .series-block, .pillar");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--sx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--sy", `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
 
   // Liquid Glass interactive pointer refraction
   const glassPanel = document.querySelector(".hero-glass-panel");
@@ -399,8 +680,9 @@
   }
 
   const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
+    entries.forEach((entry, idx) => {
       if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = `${Math.min(idx * 45, 220)}ms`;
         entry.target.classList.add("is-visible");
         revealObserver.unobserve(entry.target);
       }
@@ -584,9 +866,6 @@
   }
 
   function renderAbout() {
-    const feature = PHOTOS.find((p) => p.src.toLowerCase().includes("portraits/beach guy")) || PHOTOS[0];
-    if (feature) $("aboutFeatureImg").src = encodeURI(feature.src);
-
     const miniPicks = [
       PHOTOS.find((p) => p.src.toLowerCase().includes("fox")),
       PHOTOS.find((p) => p.src.toLowerCase().includes("kingfisher")),
@@ -975,6 +1254,9 @@
     document.querySelectorAll(".nav-link").forEach((b) => b.classList.toggle("is-active", b.dataset.view === viewName));
     if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
     observeReveals();
+    updateScrollUI();
+    if (viewName === "galleries" && window.__startHeroShader) window.__startHeroShader();
+    if (viewName === "about" && window.__startLiquidPortrait) window.__startLiquidPortrait();
   }
 
   function toggleSave(id) {
@@ -1299,6 +1581,8 @@
   startMemory();
   loadZoomRound();
   startPuzzle();
+  initHeroShader();
+  initLiquidPortrait();
 
   setInterval(() => {
     if (state.view === "galleries" && $("lightbox").hidden && heroCandidates.length > 1) {
