@@ -64,6 +64,7 @@
 
   const BATCH_SIZE = 24;
   const thumbUrl = (p) => encodeURI("thumbs/" + p.src);
+  const previewUrl = (p) => encodeURI("preview/" + p.src);
   const fullUrl = (p) => encodeURI(p.src);
   let state = {
     view: "galleries",
@@ -763,7 +764,7 @@
     if (!heroCandidates.length) return;
     const item = heroCandidates[heroIdx % heroCandidates.length];
     const heroImg = $("heroImg");
-    heroImg.src = encodeURI(item.src);
+    heroImg.src = previewUrl(item);
     heroImg.alt = item.title;
     const ex = EXIF[String(item.id)];
     $("heroCaption").textContent = ex && ex.cam ? `${item.title} \u00b7 ${ex.cam}${ex.fl ? " \u00b7 " + ex.fl : ""}` : item.title;
@@ -933,7 +934,7 @@
     $("speciesListStage").hidden = true;
     $("speciesDetailStage").hidden = false;
 
-    if (pics.length) $("spDetailImg").src = encodeURI(pics[0].src);
+    if (pics.length) $("spDetailImg").src = previewUrl(pics[0]);
     $("spDetailImg").alt = sp.name;
     $("spDetailSci").textContent = sp.sci;
     $("spDetailName").textContent = sp.name;
@@ -1025,7 +1026,7 @@
 
     const target = NAMED_WILDLIFE[Math.floor(Math.random() * NAMED_WILDLIFE.length)];
     quiz.current = target;
-    $("quizImg").src = encodeURI(target.src);
+    $("quizImg").src = previewUrl(target);
     const options = [target, ...pickRandom(NAMED_WILDLIFE, 3, target.id)].sort(() => Math.random() - 0.5);
     $("quizOptions").innerHTML = options.map((opt) => `<button class="quiz-opt-btn" data-quiz-opt="${opt.id}">${escapeHtml(opt.title)}</button>`).join("");
   }
@@ -1122,7 +1123,7 @@
     const target = pool[Math.floor(Math.random() * pool.length)];
     zoom.current = target;
     const img = $("zoomImg");
-    img.src = encodeURI(target.src);
+    img.src = previewUrl(target);
     img.style.transformOrigin = `${25 + Math.floor(Math.random() * 50)}% ${25 + Math.floor(Math.random() * 50)}%`;
     img.style.transform = `scale(${zoom.scale})`;
 
@@ -1183,7 +1184,7 @@
   function nextBlitzQuestion() {
     const target = NAMED_WILDLIFE[Math.floor(Math.random() * NAMED_WILDLIFE.length)];
     blitz.current = target;
-    $("blitzImg").src = encodeURI(target.src);
+    $("blitzImg").src = previewUrl(target);
     const opts = [target, ...pickRandom(NAMED_WILDLIFE, 3, target.id)].sort(() => Math.random() - 0.5);
     $("blitzOptions").innerHTML = opts.map((o) => `<button class="quiz-opt-btn" data-blitz-opt="${o.id}">${escapeHtml(o.title)}</button>`).join("");
   }
@@ -1210,7 +1211,7 @@
     puz.photo = NAMED_WILDLIFE[Math.floor(Math.random() * NAMED_WILDLIFE.length)];
     $("puzMoves").textContent = 0;
     $("puzTitle").textContent = puz.photo.title;
-    $("puzPeekImg").src = encodeURI(puz.photo.src);
+    $("puzPeekImg").src = previewUrl(puz.photo);
     $("puzDoneArea").hidden = true;
     $("puzzleBoard").hidden = false;
 
@@ -1236,7 +1237,7 @@
   }
 
   function renderPuzzle() {
-    const url = encodeURI(puz.photo.src);
+    const url = previewUrl(puz.photo);
     $("puzzleBoard").innerHTML = puz.tiles.map((tileVal, pos) => {
       if (tileVal === 8) return `<div class="puz-empty"></div>`;
       const row = Math.floor(tileVal / 3), col = tileVal % 3;
@@ -1319,8 +1320,9 @@
   function renderLightbox() {
     const p = lbList[state.lbIndex];
     if (!p) return;
-    $("lbImg").src = encodeURI(p.src);
-    $("lbImg").alt = p.title;
+    const lbImg = $("lbImg");
+    lbImg.src = previewUrl(p);
+    lbImg.alt = p.title;
     $("lbTitle").textContent = p.title;
     $("lbCategory").textContent = getCatLabel(p.category);
     $("lbMeta").textContent = `${p.w} \u00d7 ${p.h} px \u00b7 Folder: ${p.folder}`;
@@ -1337,7 +1339,9 @@
       return `<img class="lb-strip-thumb ${realIdx === state.lbIndex ? "is-active" : ""}" src="${thumbUrl(item)}" data-lb-idx="${realIdx}" alt="" />`;
     }).join("");
     const nextItem = lbList[(state.lbIndex + 1) % lbList.length];
-    if (nextItem) { const pre = new Image(); pre.src = fullUrl(nextItem); }
+    if (nextItem) { const pre = new Image(); pre.src = previewUrl(nextItem); }
+    const prevItem = lbList[(state.lbIndex - 1 + lbList.length) % lbList.length];
+    if (prevItem) { const pre2 = new Image(); pre2.src = previewUrl(prevItem); }
   }
 
   function closeLightbox() {
@@ -1563,7 +1567,7 @@
   $("lbWallBtn").addEventListener("click", () => {
     const p = lbList[state.lbIndex];
     if (!p) return;
-    $("wallImg").src = encodeURI(p.src);
+    $("wallImg").src = previewUrl(p);
     $("wallTitle").textContent = p.title;
     $("wallModal").hidden = false;
     unlockBadge("collector");
