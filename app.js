@@ -94,11 +94,14 @@
   const loadMoreWrap = $("loadMoreWrap");
   const loadMoreBtn = $("loadMoreBtn");
 
-  // Theme Switcher (Dark Forestry / Morning Mist Light)
+  // Theme Switcher (Dark / Light) with crisp inline SVG icons
+  const SUN_SVG = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`;
+  const MOON_SVG = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("pv_theme", theme);
-    $("themeIcon").textContent = theme === "dark" ? "\u2600" : "\u263E";
+    $("themeIcon").innerHTML = theme === "dark" ? SUN_SVG : MOON_SVG;
+    $("themeToggleBtn").setAttribute("aria-pressed", String(theme === "light"));
   }
   applyTheme(localStorage.getItem("pv_theme") || "dark");
   $("themeToggleBtn").addEventListener("click", () => {
@@ -328,7 +331,8 @@
 
     function animateBird() {
       const modalOpen = !$("lightbox").hidden || !$("wallModal").hidden || !$("badgesModal").hidden;
-      if (birdChoice !== "off" && active && !modalOpen) {
+      const onPortrait = $("liquidPortrait") && $("liquidPortrait").matches(":hover");
+      if (birdChoice !== "off" && active && !modalOpen && !onPortrait) {
         const dx = tx - bx;
         const dy = ty - by;
         bx += dx * 0.1;
@@ -649,14 +653,14 @@
     });
   }
 
-  // Explorer Badges
+  // Explorer Badges (crisp monochrome SVG emblems)
   const BADGES = [
-    { id: "first_frame", icon: "&#128247;", title: "First Frame", desc: "Open any wildlife photo in the Lightbox." },
-    { id: "curator", icon: "&#10084;", title: "Curator", desc: "Save 3 or more favorite frames." },
-    { id: "scholar", icon: "&#129417;", title: "Species Scholar", desc: "Open a dedicated Species Profile page." },
-    { id: "collector", icon: "&#128444;", title: "Wall Collector", desc: "Preview a photo in Wall-Frame Print mode." },
-    { id: "sharpeye", icon: "&#129413;", title: "Eagle Eye", desc: "Score 300+ in the Species Spotter Quiz." },
-    { id: "gamer", icon: "&#127918;", title: "Wild Gamer", desc: "Complete a round of Memory Match or Puzzle." }
+    { id: "first_frame", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`, title: "First Frame", desc: "Open any wildlife photo in the Lightbox." },
+    { id: "curator", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`, title: "Curator", desc: "Save 3 or more favorite frames." },
+    { id: "scholar", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`, title: "Species Scholar", desc: "Open a dedicated Species Profile page." },
+    { id: "collector", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>`, title: "Wall Collector", desc: "Preview a photo in Wall-Frame Print mode." },
+    { id: "sharpeye", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="3" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="21"/><line x1="3" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="21" y2="12"/></svg>`, title: "Eagle Eye", desc: "Score 300+ in the Species Spotter Quiz." },
+    { id: "gamer", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`, title: "Wild Gamer", desc: "Complete a round of Memory Match or Puzzle." }
   ];
   const unlockedBadges = new Set(JSON.parse(localStorage.getItem("pv_badges") || "[]"));
 
@@ -711,7 +715,7 @@
       audioNodes.gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
       setTimeout(() => { audioNodes.src.stop(); audioNodes = null; }, 450);
       btn.classList.remove("is-active");
-      $("ambientLabel").textContent = "Sound";
+      $("ambientLabel").textContent = "Ambience";
       showToast("Field ambience muted");
       return;
     }
@@ -907,7 +911,7 @@
     const pics = getSpeciesPhotos(sp);
     document.querySelectorAll(".species-item").forEach((el) => el.classList.toggle("is-hovered", el.dataset.speciesId === spId));
     if (pics.length) {
-      $("shcImg").src = encodeURI(pics[0].src);
+      $("shcImg").src = thumbUrl(pics[0]);
       $("shcImg").alt = sp.name;
     }
     $("shcCount").textContent = `${pics.length} frame${pics.length === 1 ? "" : "s"}`;
@@ -962,6 +966,15 @@
       if (!q) return true;
       return `${sp.name} ${sp.sci} ${sp.habitat} ${sp.note}`.toLowerCase().includes(q);
     });
+    if (list.length === 0) {
+      $("speciesList").innerHTML = `<p class="section-desc">No species match &ldquo;${escapeHtml(filterText)}&rdquo;.</p>`;
+      $("shcCount").textContent = "0 frames";
+      $("shcSci").textContent = "No match";
+      $("shcName").textContent = "Try another search";
+      $("shcDesc").textContent = "Search by common name, scientific name, or habitat.";
+      $("shcMeta").innerHTML = "";
+      return;
+    }
     $("speciesList").innerHTML = list.map((sp) => {
       const count = getSpeciesPhotos(sp).length;
       return `<button class="species-item" data-species-id="${sp.id}">
@@ -1250,8 +1263,25 @@
   // View switching & Lightbox
   function switchView(viewName, skipScroll = false) {
     state.view = viewName;
-    document.querySelectorAll(".view").forEach((v) => v.classList.toggle("is-active", v.id === `view-${viewName}`));
-    document.querySelectorAll(".nav-link").forEach((b) => b.classList.toggle("is-active", b.dataset.view === viewName));
+    document.querySelectorAll(".view").forEach((v) => {
+      const active = v.id === `view-${viewName}`;
+      v.classList.toggle("is-active", active);
+    });
+    document.querySelectorAll(".nav-link").forEach((b) => {
+      const active = b.dataset.view === viewName;
+      b.classList.toggle("is-active", active);
+      if (active) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+    if (viewName === "species") {
+      $("speciesDetailStage").hidden = true;
+      $("speciesListHeader").hidden = false;
+      $("speciesListStage").hidden = false;
+    }
+    if (viewName !== "games") {
+      clearInterval(mem.timer);
+      if (blitz.running) { clearInterval(blitz.timer); blitz.running = false; }
+    }
     if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
     observeReveals();
     updateScrollUI();
@@ -1353,7 +1383,20 @@
     const catBtn = e.target.closest("[data-cat]");
     if (catBtn) { state.category = catBtn.dataset.cat; state.visibleCount = BATCH_SIZE; renderCategoryBar(); renderGrid(); return; }
     const heartBtn = e.target.closest("[data-heart]");
-    if (heartBtn) { e.stopPropagation(); toggleSave(Number(heartBtn.dataset.heart)); renderGrid(); return; }
+    if (heartBtn) {
+      e.stopPropagation();
+      const id = Number(heartBtn.dataset.heart);
+      toggleSave(id);
+      if (state.savedOnly) {
+        renderGrid();
+      } else {
+        const saved = state.savedIds.has(id);
+        heartBtn.classList.toggle("is-saved", saved);
+        const svg = heartBtn.querySelector("svg");
+        if (svg) svg.setAttribute("fill", saved ? "currentColor" : "none");
+      }
+      return;
+    }
     const spPhoto = e.target.closest("[data-species-photo]");
     if (spPhoto) { openLightboxById(Number(spPhoto.dataset.speciesPhoto), PHOTOS); return; }
     const card = e.target.closest(".photo-card");
@@ -1373,6 +1416,8 @@
     if (lbThumb) { state.lbIndex = Number(lbThumb.dataset.lbIdx); renderLightbox(); return; }
     const gameTab = e.target.closest("[data-game]");
     if (gameTab) {
+      clearInterval(mem.timer);
+      if (blitz.running) { clearInterval(blitz.timer); blitz.running = false; }
       document.querySelectorAll(".game-tab").forEach((b) => b.classList.toggle("is-active", b === gameTab));
       document.querySelectorAll(".game-panel").forEach((p) => p.classList.toggle("is-active", p.id === `game-${gameTab.dataset.game}`));
       return;
@@ -1410,6 +1455,10 @@
   });
 
   $("speciesList").addEventListener("mouseover", (e) => {
+    const spItem = e.target.closest("[data-species-id]");
+    if (spItem) showSpeciesHover(spItem.dataset.speciesId);
+  });
+  $("speciesList").addEventListener("focusin", (e) => {
     const spItem = e.target.closest("[data-species-id]");
     if (spItem) showSpeciesHover(spItem.dataset.speciesId);
   });
@@ -1523,6 +1572,7 @@
   $("badgesCloseBtn").addEventListener("click", () => { $("badgesModal").hidden = true; document.body.style.overflow = ""; });
   $("badgesBackdrop").addEventListener("click", () => { $("badgesModal").hidden = true; document.body.style.overflow = ""; });
   $("wallCloseBtn").addEventListener("click", () => { $("wallModal").hidden = true; });
+  $("wallRoom").addEventListener("click", (e) => { if (e.target === $("wallRoom")) $("wallModal").hidden = true; });
   $("lbCopyCaptionBtn").addEventListener("click", () => {
     const p = lbList[state.lbIndex];
     if (!p) return;
@@ -1547,10 +1597,16 @@
   }, { passive: true });
 
   document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && document.activeElement.tagName !== "INPUT" && $("lightbox").hidden) {
+    const tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (e.key === "/" && !["INPUT", "SELECT", "TEXTAREA"].includes(tag) && $("lightbox").hidden) {
       e.preventDefault();
       switchView("galleries", true);
       searchInput.focus();
+      return;
+    }
+    if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.classList.contains("photo-card")) {
+      e.preventDefault();
+      document.activeElement.click();
       return;
     }
     if (e.key === "Escape") {
@@ -1584,10 +1640,12 @@
   initHeroShader();
   initLiquidPortrait();
 
-  setInterval(() => {
-    if (state.view === "galleries" && $("lightbox").hidden && heroCandidates.length > 1) {
-      heroIdx = (heroIdx + 1) % heroCandidates.length;
-      renderHero();
-    }
-  }, 6500);
+  if (!prefersReducedMotion) {
+    setInterval(() => {
+      if (state.view === "galleries" && $("lightbox").hidden && heroCandidates.length > 1) {
+        heroIdx = (heroIdx + 1) % heroCandidates.length;
+        renderHero();
+      }
+    }, 6500);
+  }
 })();
